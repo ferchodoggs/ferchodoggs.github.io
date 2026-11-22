@@ -372,8 +372,22 @@ input::placeholder,textarea::placeholder{color:var(--text-3)}
 .dashcard .play{margin:0;min-height:44px;padding:0 24px}
 .dash-actions .linkbtn{background:none;border:0;color:var(--text);text-decoration:underline;text-underline-offset:3px;font:600 15px var(--body);min-height:44px;cursor:pointer;padding:0}
 @media (prefers-reduced-motion:reduce){.catcard img{transition:none}}
+.hero-copy h1 em{font-style:normal;color:var(--orange)}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--surface);margin-top:18px}
+.marquee-in{display:flex;gap:28px;width:max-content;padding:11px 0;animation:fdMarq 26s linear infinite}
+.marquee-in span{font:800 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--text);white-space:nowrap;display:flex;align-items:center;gap:28px}
+.marquee-in span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+@keyframes fdMarq{to{transform:translateX(-50%)}}
+.plancha{margin-top:24px}
+.plancha h2{font-family:var(--display);font-size:22px;letter-spacing:-.01em;margin:0 0 12px}
+.plancha-row{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.plancha-row::-webkit-scrollbar{display:none}
+.plancha-row img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;scroll-snap-align:start;border:1px solid var(--line)}
+@media (min-width:600px){.plancha-row{grid-auto-columns:32%}}
+@media (prefers-reduced-motion:reduce){.marquee-in{animation:none}}
+
 </style></head>
-<body><aside class="fd3-review-banner">VERSIÓN DE REVISIÓN · NO ES LA TIENDA PUBLICADA · JUEGO 3.2 EN PRÁCTICA · SIN PREMIO</aside>
+<body><aside class="fd3-review-banner">VERSIÓN DE REVISIÓN 3.3 · NO ES LA TIENDA PUBLICADA · JUEGO EN PRÁCTICA · SIN PREMIO</aside>
 <div class="top">
   <div class="wrap">
     <a class="brand brand-word" href="#menuList" aria-label="Fercho Doggs, ir al menú"><img src="assets/i/9617e01d94.webp" alt="Fercho Doggs" width="300" height="427"></a>
@@ -388,7 +402,7 @@ input::placeholder,textarea::placeholder{color:var(--text-3)}
       <picture><source srcset="assets/p/hero-hamburguesa.webp" type="image/webp"><img src="assets/p/hero-hamburguesa.jpg" alt="Hamburguesa doble de Fercho Doggs" width="960" height="1280" fetchpriority="high"></picture>
       <div class="hero-copy">
         <span class="kicker">Parque Libertadores · La Victoria</span>
-        <h1 id="introT">Tu próximo antojo empieza aquí.</h1>
+        <h1 id="introT">Tu próximo <em>antojo</em> empieza aquí.</h1>
         <p>Elige, arma tu pedido y envíalo por WhatsApp.</p>
       </div>
     </div>
@@ -396,10 +410,15 @@ input::placeholder,textarea::placeholder{color:var(--text-3)}
     <p class="meta">Parque Libertadores, La Victoria · Mié a dom desde las 6 pm · Vie y sáb hasta las 3 am</p>
   </div>
 </section>
+<div class="marquee" aria-hidden="true"><div class="marquee-in"><span>Perros calientes</span><span>Hamburguesas</span><span>Shawarmas</span><span>Papas</span><span>Parque Libertadores</span><span>La Victoria</span><span>Perros calientes</span><span>Hamburguesas</span><span>Shawarmas</span><span>Papas</span><span>Parque Libertadores</span><span>La Victoria</span></div></div>
 <section class="provoca" aria-labelledby="provocaT">
   <div class="wrap">
     <h2 id="provocaT">¿Qué te provoca?</h2>
     <div class="catcards" id="catCards"></div>
+    <div class="plancha" aria-labelledby="planchaT">
+      <h2 id="planchaT">Así sale de la plancha</h2>
+      <div class="plancha-row"><img src="assets/p/g1.webp" alt="Pedido real de Fercho Doggs" width="640" height="800" loading="lazy"><img src="assets/p/g2.webp" alt="Pedido real de Fercho Doggs" width="640" height="800" loading="lazy"><img src="assets/p/g3.webp" alt="Pedido real de Fercho Doggs" width="640" height="800" loading="lazy"><img src="assets/p/g4.webp" alt="Pedido real de Fercho Doggs" width="640" height="800" loading="lazy"><img src="assets/p/g5.webp" alt="Pedido real de Fercho Doggs" width="640" height="800" loading="lazy"><img src="assets/p/g6.webp" alt="Pedido real de Fercho Doggs" width="640" height="800" loading="lazy"></div>
+    </div>
     <div class="game dashcard">
       <div class="art"><img src="assets/i/f4664797c1.webp" alt="Mascota original de Fercho Doggs corriendo" width="172" height="190" loading="lazy"></div>
       <div class="txt">

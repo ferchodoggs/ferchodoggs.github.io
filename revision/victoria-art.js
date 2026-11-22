@@ -171,6 +171,21 @@ function plazaMadres(c,x,base,s){
 }
 const ROUTE_DRAW=[terminal,soco,(c,x,b,s)=>centroArch(c,x,b,s),(c,x,b,s)=>plazaRibas(c,x,b,s),(c,x,b,s)=>cuartel(c,x,b,s*1.15),(c,x,b,s)=>plazaMadres(c,x,b,s)];
 const ROUTE_W=[320,290,320,240,250,260];
+
+const SHORT=['TERMINAL','EL SOCO','CENTRO','PLAZA RIBAS','CUARTEL MONTILLA','PLAZA DE LAS MADRES'];
+function routeBar(c,w,h,ground,unit,cur,lap){
+ const room=h-ground;if(room<unit*1.6)return;
+ const y=ground+Math.min(room*.55,unit*2.2),x0=Math.max(22,w*.08),x1=w-x0,n=SHORT.length,step=(x1-x0)/(n-1);
+ c.save();
+ c.font=`800 ${Math.max(10,Math.min(13,unit*.3))}px "Arial Black",Arial,sans-serif`;c.textAlign='center';c.textBaseline='bottom';
+ c.fillStyle='rgba(255,244,224,.72)';c.fillText(lap>1?`RUTA LA VICTORIA · VUELTA ${lap}`:'RUTA LA VICTORIA',w/2,y-unit*.42);
+ c.strokeStyle='rgba(255,244,224,.22)';c.lineWidth=3;c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke();
+ c.strokeStyle='#FF8528';c.beginPath();c.moveTo(x0,y);c.lineTo(x0+step*cur,y);c.stroke();
+ for(let i=0;i<n;i++){const x=x0+step*i,r=i===cur?7:4.5;c.fillStyle=i<cur?'#FF8528':i===cur?'#C7F43A':'rgba(255,244,224,.35)';c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
+ c.font=`900 ${Math.max(12,Math.min(17,unit*.38))}px "Arial Black",Arial,sans-serif`;c.textBaseline='top';c.fillStyle='#FFF4E0';
+ const label=SHORT[cur],half=c.measureText(label).width/2+6,tx=Math.max(half,Math.min(w-half,x0+step*cur));c.fillText(label,tx,y+unit*.32);
+ c.restore();
+}
 export function drawVictoriaBackdrop(c,state,g,p,beat,reduced){
  const {width:w,height:h,ground,unit}=g,distance=g.hero.x,day=dayPhase(state.tick||0),night=day.night;
  const sky=c.createLinearGradient(0,0,0,ground);sky.addColorStop(0,day.top);sky.addColorStop(.57,day.mid);sky.addColorStop(1,day.bottom);c.fillStyle=sky;c.fillRect(0,0,w,h);
@@ -220,4 +235,5 @@ export function drawVictoriaBackdrop(c,state,g,p,beat,reduced){
  c.globalAlpha=1;
  const edge=c.createLinearGradient(0,ground+unit*.4,0,h);edge.addColorStop(0,'#0D182600');edge.addColorStop(1,'#0D1527C9');c.fillStyle=edge;c.fillRect(0,ground,w,h-ground);
  if(!reduced&&beat){c.fillStyle='#FFD4A0';c.globalAlpha=beat*.025;c.fillRect(0,ground,w,2);c.globalAlpha=1;}
+ {const center=travel+w*.5-spacing*.08,idx=Math.floor(center/spacing),cur=mod(idx,ROUTE_DRAW.length),lap=Math.floor(idx/ROUTE_DRAW.length)+1;routeBar(c,w,h,ground,unit,cur,lap);}
 }
