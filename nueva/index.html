@@ -5,288 +5,245 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fercho Doggs · Pide aquí</title>
 <meta name="description" content="Perros calientes, hamburguesas, pepitos, shawarmas y papas en el Parque Libertadores, La Victoria. Arma tu pedido y envíalo por WhatsApp.">
-<meta name="theme-color" content="#0C0812">
+<meta name="theme-color" content="#0B0A0C">
 <meta property="og:title" content="Fercho Doggs · Pide aquí">
 <meta property="og:description" content="Street food del Parque Libertadores, La Victoria. Pide por WhatsApp.">
 <meta property="og:image" content="https://ferchodoggs.github.io/assets/og-ferchodoggs.jpg">
 <link rel="icon" href="../favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="m/hero.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOZ: puesto de comida callejera de noche, con calle y actitud.
-   IDEA: un cartel de neón del parque que se enciende: video real, sellos flotantes y una cinta que corre.
-   COLOR: tinta casi negra, morado de la marca, naranja para pedir, crema para leer; lima solo de chispa.
-   TIPO: Big Shoulders para gritar, Instrument Sans para leer, Instrument Serif itálica para el guiño.
-   ESTRUCTURA: video a pantalla completa → cinta → videos de la plancha → menú con pestañas fijas → juego → dónde y cuándo. */
-:root{--ink:#0C0812;--ink2:#160E22;--ink3:#21152F;--line:rgba(255,244,223,.12);--cream:#FFF4DF;--mute:rgba(255,244,223,.68);--orange:#FF8900;--orange2:#FFA53A;--purple:#6E2BD9;--deep:#1B0B33;--lime:#C7F43A;--r:22px;color-scheme:dark}
+/* VOZ: sobria y segura, como una carta de restaurante bueno; el producto habla.
+   IDEA: la carta impresa del carrito: video arriba, menú ordenado en filas con precio a la derecha.
+   COLOR: negro neutro, crema para leer, naranja solo para pedir y precios. Morado solo en el logo.
+   TIPO: Inter Tight apretada para títulos, Inter para leer. Sin adornos.
+   ESTRUCTURA: cabecera → video → datos clave → menú → plancha → juego → visita → pie. */
+:root{--bg:#0B0A0C;--s1:#131115;--s2:#1B181E;--line:rgba(244,237,225,.1);--ink:#F4EDE1;--mute:#A39C93;--or:#FF8900;--r:16px;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:128px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.55 "Instrument Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:.92;margin:0;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
-em.s{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;color:var(--orange);letter-spacing:0}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-img,video{display:block;max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(18px,4vw)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:0;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s cubic-bezier(.2,1.6,.4,1),box-shadow .2s}
-.btn:active{transform:scale(.96)}
-.btn.o{background:var(--orange);color:var(--ink);box-shadow:0 14px 40px -10px rgba(255,137,0,.7)}
-.btn.g{background:rgba(255,244,223,.1);border:1px solid rgba(255,244,223,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.ic{width:20px;height:20px;flex:none}
+html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1;margin:0;text-wrap:balance}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img,video{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(20px,5vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.o{background:var(--or);color:#140A00}.btn.o:hover{background:#FF9A24}
+.btn.l{border-color:rgba(244,237,225,.28)}.btn.l:hover{background:rgba(244,237,225,.08)}
+.eyebrow{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 14px}
+.ic{width:18px;height:18px;flex:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<!-- ============ CABECERA ============ -->
 <style>
-.top{position:fixed;inset:0 0 auto;z-index:40;padding-top:env(safe-area-inset-top);transition:background .3s,backdrop-filter .3s}
-.top.solid{background:rgba(12,8,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
-.top .logo img{height:46px;width:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
-.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(12,8,18,.55);border:1px solid var(--line);white-space:nowrap}
-.status i{width:8px;height:8px;border-radius:50%;background:#8A8296;box-shadow:0 0 0 0 transparent}
-.status.on i{background:var(--lime);animation:beat 1.6s infinite}
-@keyframes beat{0%{box-shadow:0 0 0 0 rgba(199,244,58,.7)}70%{box-shadow:0 0 0 9px rgba(199,244,58,0)}100%{box-shadow:0 0 0 0 rgba(199,244,58,0)}}
-.cartbtn{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(12,8,18,.55);display:grid;place-items:center}
-.cartbtn b{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--orange);color:var(--ink);font-size:12px;display:grid;place-items:center}
-.cartbtn.bump{animation:bump .45s cubic-bezier(.2,1.8,.4,1)}
-@keyframes bump{40%{transform:scale(1.22) rotate(-8deg)}}
+.top{position:fixed;inset:0 0 auto;z-index:40;padding-top:env(safe-area-inset-top);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(11,10,12,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.top .logo img{height:40px;width:auto}
+.top nav{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink)}
+.cartbtn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(244,237,225,.22);background:transparent;font-size:14px;font-weight:600}
+.cartbtn b{min-width:20px;height:20px;border-radius:999px;background:var(--or);color:#140A00;font-size:12px;display:grid;place-items:center;padding:0 6px}
+@media (max-width:720px){.top nav{display:none}.cartbtn{margin-left:auto}}
 </style>
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="Fercho Doggs, inicio"><img src="m/wordmark.webp" alt="Fercho Doggs" width="200" height="119"></a>
-    <span class="status" id="status"><i></i><span>Calculando horario…</span></span>
-    <button class="cartbtn" id="cartTop" aria-label="Ver mi pedido"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b id="cartCount">0</b></button>
-  </div>
-</header>
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Fercho Doggs, inicio"><img src="m/wordmark.webp" alt="Fercho Doggs" width="168" height="100"></a>
+  <nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#plancha">La plancha</a><a href="#visita">Horario y ubicación</a></nav>
+  <button class="cartbtn" id="cartTop" aria-label="Ver mi pedido">Mi pedido <b id="cartCount">0</b></button>
+</div></header>
 
-<!-- ============ PORTADA CON VIDEO ============ -->
 <style>
-.hero{position:relative;padding:calc(env(safe-area-inset-top) + 100px) 0 70px;overflow:hidden;isolation:isolate;background:radial-gradient(90% 70% at 85% 20%,rgba(110,43,217,.45),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(255,137,0,.18),transparent 60%),var(--ink)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.07;background-image:url(m/wordmark.webp);background-size:220px;background-repeat:space;transform:rotate(-8deg) scale(1.4)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center}
-.kick{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.04em;background:var(--purple);padding:7px 12px;border-radius:8px;transform:rotate(-2deg);margin-bottom:16px}
-.hero h1{font-size:clamp(58px,13vw,138px)}
-@media (min-width:821px){.hero h1{font-size:clamp(70px,8.6vw,138px)}}
-.hero h1 .o{color:var(--orange)}
-.hero p{max-width:520px;color:var(--mute);font-size:17px;margin:18px 0 24px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.today{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:10px 14px;border-radius:12px;background:var(--ink2);border:1px solid var(--line);font-size:14px}
-.today b{color:var(--orange)}
-.vcard{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:9/14;max-height:78svh;justify-self:center;width:100%;max-width:440px;border:2px solid rgba(255,137,0,.55);box-shadow:0 40px 90px -30px rgba(110,43,217,.9),0 0 0 8px rgba(255,244,223,.04);transform:rotate(1.6deg)}
-.vcard video{width:100%;height:100%;object-fit:cover}
-.vcard .tag{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px;letter-spacing:.06em;background:rgba(12,8,18,.65);padding:7px 11px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.vcard .tag i{width:8px;height:8px;border-radius:50%;background:#FF3B3B;animation:beat 1.4s infinite}
-.sound{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(12,8,18,.6);display:grid;place-items:center}
-.masc{position:absolute;z-index:2;width:clamp(110px,14vw,170px);left:-8%;bottom:-6%;animation:bob 4.5s ease-in-out infinite;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55));pointer-events:none}
-.vwrap{position:relative;justify-self:center;width:100%;max-width:440px}
-.stamp{position:absolute;z-index:2;right:-4%;top:8%;font:900 16px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;padding:12px 16px;border-radius:14px;background:var(--orange);color:var(--ink);box-shadow:0 16px 40px rgba(0,0,0,.45);transform:rotate(7deg);animation:sway 6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
-@keyframes sway{50%{translate:0 -10px;rotate:3deg}}
-@media (max-width:820px){.hgrid{grid-template-columns:1fr}.vwrap{max-width:360px}.masc{left:-4%}.stamp{right:-2%;top:auto;bottom:14%}}
+.hero{position:relative;height:min(92svh,860px);min-height:560px;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,10,12,.6),rgba(11,10,12,0) 22%,rgba(11,10,12,.35) 40%,rgba(11,10,12,.88) 62%,var(--bg) 96%)}
+.hero .wrap{width:100%;padding-bottom:56px}
+.hero h1{font-size:clamp(48px,9vw,112px);max-width:12ch}
+.hero p{color:#D8D0C4;font-size:18px;max-width:46ch;margin:18px 0 28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status i{width:8px;height:8px;border-radius:50%;background:#7C756D}
+.status.on i{background:#57D163;box-shadow:0 0 0 4px rgba(87,209,99,.18)}
+.sound{position:absolute;right:max(20px,5vw);bottom:56px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,237,225,.3);background:rgba(11,10,12,.4);display:grid;place-items:center}
+@media (min-width:900px){.hero{height:auto;min-height:0;align-items:center;padding:150px 0 80px}.hero::after{display:none}.hero video{position:absolute;inset:auto;right:max(20px,5vw);top:110px;width:min(34vw,420px);height:calc(100% - 170px);border-radius:20px;z-index:0}.hero .wrap{padding-bottom:0}.hero .wrap>*{max-width:54%}.hero h1{font-size:clamp(56px,6.6vw,96px)}.sound{right:calc(max(20px,5vw) + 14px);bottom:74px;z-index:1}}
+@media (max-width:600px){.hero{height:88svh}.sound{bottom:auto;top:calc(env(safe-area-inset-top) + 84px)}}
 </style>
 <section class="hero" id="inicio">
-  <div class="wrap hgrid">
-    <div>
-      <span class="kick">Venezuela · La Victoria · Parque Libertadores</span>
-      <h1>Perros,<br><span class="o">burgers</span> y<br>pepitos</h1>
-      <p>Street food de La Victoria, recién salido de la plancha. Arma tu pedido aquí y nos llega directo al WhatsApp.</p>
-      <div class="cta">
-        <a class="btn o" href="#menu">Ordenar ahora</a>
-        <a class="btn g" href="https://www.google.com/maps/search/?api=1&query=Parque+Libertadores+La+Victoria+Aragua" target="_blank" rel="noopener">Cómo llegar</a>
-      </div>
-      <div class="today" id="today"></div>
-    </div>
-    <div class="vwrap">
-      <div class="vcard">
-        <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="m/hero.jpg"><source src="m/hero.mp4" type="video/mp4"></video>
-        <span class="tag"><i></i>EN VIVO DESDE EL CARRITO</span>
-        <button class="sound" id="snd" aria-label="Activar sonido del video"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="sndx" d="M17 9l5 6M22 9l-5 6"/></svg></button>
-      </div>
-      <img class="masc" src="m/mascota.webp" alt="" aria-hidden="true">
-      <span class="stamp">Vie y sáb hasta las 3 am</span>
-    </div>
+  <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="m/hero.jpg"><source src="m/hero.mp4" type="video/mp4"></video>
+  <div class="wrap">
+    <p class="eyebrow"><span class="status" id="status"><i></i><span>Calculando horario…</span></span></p>
+    <h1>Street food de La Victoria.</h1>
+    <p>Perros calientes, hamburguesas, pepitos y shawarmas hechos al momento en el Parque Libertadores. Arma tu pedido y llega directo a nuestro WhatsApp.</p>
+    <div class="cta"><a class="btn o" href="#menu">Ver el menú y pedir</a><a class="btn l" href="#visita">Horario y ubicación</a></div>
   </div>
+  <button class="sound" id="snd" aria-label="Activar sonido del video"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="sndx" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 </section>
 
-<!-- ============ CINTA ============ -->
 <style>
-.tape{position:relative;z-index:3;background:var(--orange);color:var(--ink);transform:rotate(-2.2deg);margin:-10px -20px 0;padding:14px 0;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4)}
-.tape.b{background:var(--purple);color:var(--cream);transform:rotate(1.6deg);margin-top:-34px;z-index:2}
-.tape div{display:flex;width:max-content;animation:run 22s linear infinite}
-.tape.b div{animation-direction:reverse;animation-duration:28s}
-.tape span{font:900 clamp(24px,5vw,40px)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;padding:0 18px;white-space:nowrap}
-.tape span::after{content:"✦";margin-left:36px;font-size:.6em;vertical-align:middle}
-@keyframes run{to{transform:translateX(-50%)}}
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts .wrap>div{padding:22px 0}
+.facts .wrap>div+div{border-left:1px solid var(--line);padding-left:28px}
+.facts span{display:block;font-size:13px;color:var(--mute)}
+.facts b{display:block;font-weight:600;font-size:16px;margin-top:4px}
+@media (max-width:720px){.facts .wrap{grid-template-columns:1fr}.facts .wrap>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}.facts .wrap>div{padding:16px 0}}
 </style>
-<div class="tape" aria-hidden="true"><div id="tape1"></div></div>
-<div class="tape b" aria-hidden="true"><div id="tape2"></div></div>
+<section class="facts" aria-label="Datos clave"><div class="wrap">
+  <div><span>Hoy</span><b id="today">—</b></div>
+  <div><span>Dónde</span><b>Parque Libertadores, La Victoria</b></div>
+  <div><span>Pedidos</span><b>WhatsApp 0412-148 2458 · delivery según zona</b></div>
+</div></section>
 
-<!-- ============ MENÚ ============ -->
 <style>
-.menu{padding:56px 0 30px}
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
-.head h2{font-size:clamp(44px,10vw,88px)}
-.head p{color:var(--mute);margin:10px 0 0;max-width:520px}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top) + 68px);z-index:30;background:rgba(12,8,18,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px solid rgba(255,137,0,.35)}
-.tabs .row{display:flex;gap:8px;overflow-x:auto;padding:12px max(18px,4vw);scrollbar-width:none;max-width:1240px;margin:0 auto}
+.menu{padding:88px 0 40px}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.sh h2{font-size:clamp(40px,6vw,64px)}
+.sh p{color:var(--mute);max-width:46ch;margin:0}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top) + 68px);z-index:30;background:rgba(11,10,12,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.tabs .row{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none;max-width:1160px;margin:0 auto;padding:0 max(20px,5vw)}
 .tabs .row::-webkit-scrollbar{display:none}
-.tab{text-decoration:none;display:inline-flex;align-items:center;flex:0 0 auto;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--ink2);font:900 17px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
-.tab.on{background:var(--orange);color:var(--ink);border-color:var(--orange)}
-.cat{padding-top:48px}
-.ch{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-bottom:14px;border-bottom:2px solid rgba(255,137,0,.35)}
-.ch h3{font-size:clamp(40px,9vw,72px)}
-.ch .n{font-weight:700;font-size:12px;letter-spacing:.08em;background:var(--purple);padding:6px 10px;border-radius:8px}
-.cat>p{color:var(--mute);margin:12px 0 0;max-width:640px}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
-.card2{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--ink2);transition:transform .25s,border-color .25s,box-shadow .25s}
-.card2:hover{transform:translateY(-4px);border-color:rgba(255,137,0,.55);box-shadow:0 24px 50px -24px rgba(255,137,0,.45)}
-.ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ink3)}
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.card2:hover .ph img{transform:scale(1.06)}
-.badge{position:absolute;right:12px;top:12px;font:900 22px/1 "Big Shoulders Display",Impact,sans-serif;background:var(--orange);color:var(--ink);padding:8px 12px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.badge i{font:700 11px "Instrument Sans",sans-serif;font-style:normal;margin-right:4px}
-.cb{display:flex;flex-direction:column;flex:1;padding:16px 16px 16px}
-.cb b{font:900 26px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
-.cb small{color:var(--mute);font-size:14px;line-height:1.45;margin:8px 0 14px;flex:1}
-.cb .pl{display:none;font:900 26px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--orange);margin:-4px 0 12px}
-.card2.np .cb .pl{display:block}
-.card2.np{background:linear-gradient(160deg,#24133A,var(--ink2) 60%)}
-.addb{min-height:48px;border-radius:999px;border:0;background:var(--orange);color:var(--ink);font:900 17px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:8px}
-.addb:active{transform:scale(.97)}
+.tab{flex:0 0 auto;text-decoration:none;font-size:15px;font-weight:500;color:var(--mute);padding:16px 0 14px;border-bottom:2px solid transparent;white-space:nowrap}
+.tab.on{color:var(--ink);border-color:var(--or)}
+.cat{padding-top:56px}
+.cat h3{font-size:clamp(28px,4vw,40px)}
+.cat .base{color:var(--mute);margin:8px 0 6px;max-width:70ch;font-size:15px}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.rowi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.rowi .th{width:84px;height:84px;border-radius:12px;object-fit:cover;background:var(--s2)}
+.rowi.nt{grid-template-columns:minmax(0,1fr) auto}
+.rowi b{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.rowi small{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:3px}
+.rowi .pr{text-align:right;white-space:nowrap}
+.rowi .pr strong{display:block;font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:18px}
+.rowi .pr span{display:inline-grid;place-items:center;width:34px;height:34px;margin-top:8px;border-radius:50%;border:1px solid rgba(244,237,225,.25);font-size:20px;line-height:1;transition:background .2s,color .2s,border-color .2s}
+.rowi:hover .pr span{background:var(--or);border-color:var(--or);color:#140A00}
+.rowi .pr em{display:block;font-style:normal;font-size:11px;color:var(--mute)}
+@media (max-width:820px){.rows{grid-template-columns:1fr}.rowi .th{width:72px;height:72px}}
 </style>
 <section class="menu" id="menu" aria-labelledby="t-menu">
-  <div class="wrap"><div class="head"><div><h2 id="t-menu">El menú</h2><p>Toca «Agregar al pedido», ajústalo a tu gusto y envíalo por WhatsApp. Precios en dólares; también pagas en bolívares a tasa BCV del día.</p></div></div></div>
+  <div class="wrap sh"><h2 id="t-menu">Menú</h2><p>Toca un producto para ajustarlo a tu gusto. Precios en dólares; también pagas en bolívares a tasa BCV del día.</p></div>
   <nav class="tabs" aria-label="Categorías"><div class="row" id="tabs"></div></nav>
   <div class="wrap" id="cats"></div>
 </section>
-<!-- ============ VIDEOS DE LA PLANCHA ============ -->
+
 <style>
-.live{padding:70px 0 30px}
-.arrows{display:flex;gap:8px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--ink2)}
-.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(18px,4vw) 20px;scrollbar-width:none}
-.reel::-webkit-scrollbar{display:none}
-.clip{flex:none;width:clamp(210px,58vw,290px);aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;position:relative;scroll-snap-align:center;background:var(--ink2);box-shadow:0 24px 50px -20px rgba(0,0,0,.8);transform:rotate(var(--rot,0deg));transition:transform .4s}
-.clip:nth-child(odd){--rot:-1.4deg}.clip:nth-child(even){--rot:1.2deg}
-.clip:hover{transform:rotate(0) scale(1.02)}
+.plancha{padding:88px 0 40px}
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.clip{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--s1)}
 .clip video{width:100%;height:100%;object-fit:cover}
-.clip span{position:absolute;left:12px;bottom:12px;font:900 22px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;background:rgba(12,8,18,.7);padding:8px 12px;border-radius:10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-@media (max-width:600px){.arrows{display:none}}
+.clip span{position:absolute;left:14px;bottom:12px;font-size:14px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+@media (max-width:720px){.clips{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(max(20px,5vw)*-1);padding:0 max(20px,5vw);scrollbar-width:none}.clip{scroll-snap-align:start}.clips::-webkit-scrollbar{display:none}}
 </style>
-<section class="live" aria-labelledby="t-live">
-  <div class="wrap head">
-    <div><h2 id="t-live">Así sale <em class="s">de la plancha</em></h2><p>Videos reales del carrito en el Parque Libertadores. Nada de fotos de catálogo.</p></div>
-    <div class="arrows"><button aria-label="Anterior" data-sc="-1">‹</button><button aria-label="Siguiente" data-sc="1">›</button></div>
-  </div>
-  <div class="reel" id="reel"></div>
+<section class="plancha" id="plancha" aria-labelledby="t-pl">
+  <div class="wrap"><div class="sh"><h2 id="t-pl">Desde la plancha</h2><p>Videos reales del carrito, grabados en el parque.</p></div><div class="clips" id="reel"></div></div>
 </section>
 
-<!-- ============ JUEGO ============ -->
 <style>
-.game{padding:70px 0}
-.gbox{position:relative;border-radius:32px;overflow:hidden;background:radial-gradient(120% 90% at 80% 10%,#3A1766 0%,var(--deep) 55%,#0E0619 100%);padding:clamp(26px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;border:1px solid rgba(123,63,228,.4)}
-.gbox h2{font-size:clamp(46px,9vw,92px)}
-.gbox p{color:var(--mute);max-width:420px;margin:14px 0 22px}
-.tower{position:relative;height:300px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding-bottom:20px}
-.tower::after{content:"";position:absolute;bottom:8px;width:78%;height:16px;border-radius:50%;background:#EDE6F5;box-shadow:0 14px 30px rgba(123,63,228,.6)}
-.ly{height:24px;border-radius:12px;margin-top:-2px;border:1.5px solid rgba(12,8,18,.5);position:relative;z-index:1;animation:fall 6s cubic-bezier(.3,1.5,.5,1) infinite both}
-@keyframes fall{0%{transform:translateY(-260px);opacity:0}8%{opacity:1}14%,88%{transform:none;opacity:1}100%{opacity:0}}
-@media (max-width:700px){.gbox{grid-template-columns:1fr}.tower{height:240px}}
+.game{padding:64px 0}
+.gbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:28px 32px;border-radius:20px;background:var(--s1);border:1px solid var(--line)}
+.gbar h3{font-size:clamp(26px,3.6vw,36px)}
+.gbar p{margin:6px 0 0;color:var(--mute)}
 </style>
-<section class="game" aria-labelledby="t-game">
-  <div class="wrap"><div class="gbox">
-    <div>
-      <span class="kick" style="background:var(--lime);color:var(--ink)">Mientras esperas</span>
-      <h2 id="t-game">Arma el perro <em class="s">más alto</em></h2>
-      <p>Toca para soltar cada ingrediente. Lo que sobresale se corta. Si lo pones exacto, sumas combo. Tiene salsa de fondo.</p>
-      <a class="btn o" href="../juego/">Jugar ahora</a>
-    </div>
-    <div class="tower" id="tower" aria-hidden="true"></div>
-  </div></div>
-</section>
+<section class="game"><div class="wrap"><div class="gbar">
+  <div><h3>¿Esperando tu pedido?</h3><p>Juega Fercho Stack: arma el perro más alto sin que se te caiga.</p></div>
+  <a class="btn l" href="../juego/">Jugar</a>
+</div></div></section>
 
-<!-- ============ DÓNDE Y CUÁNDO ============ -->
 <style>
-.where{padding:40px 0 140px}
-.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
-.card{border-radius:24px;border:1px solid var(--line);background:var(--ink2);padding:24px}
-.card h3{font-size:40px;margin-bottom:12px}
+.visit{padding:40px 0 120px}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
 .hrs{list-style:none;margin:0;padding:0}
-.hrs li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.hrs li:last-child{border:0}
-.hrs li span:last-child{white-space:nowrap;font-weight:600}
-.hrs li.today{color:var(--orange)}
-.hrs li.today span:first-child::after{content:" · hoy";font-weight:700}
-.card p{color:var(--mute);margin:0 0 16px}
-.links{display:flex;flex-wrap:wrap;gap:10px}
-footer{border-top:1px solid var(--line);padding:30px 0 calc(env(safe-area-inset-bottom) + 120px);color:var(--mute);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
-footer img{height:40px;width:auto}
+.hrs li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hrs li span:last-child{white-space:nowrap;color:var(--mute)}
+.hrs li.today{font-weight:600}.hrs li.today span:last-child{color:var(--or)}
+.vgrid p{color:var(--mute);margin:0 0 22px;max-width:44ch}
+.vgrid .links{display:flex;flex-wrap:wrap;gap:12px}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(env(safe-area-inset-bottom) + 110px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+footer img{height:34px;width:auto}
+@media (max-width:720px){.vgrid{grid-template-columns:1fr;gap:36px}}
 </style>
-<section class="where" aria-labelledby="t-where">
-  <div class="wrap">
-    <div class="head"><h2 id="t-where">Dónde <em class="s">y cuándo</em></h2></div>
-    <div class="wgrid">
-      <div class="card"><h3>Horario</h3><ul class="hrs" id="hrs"></ul></div>
-      <div class="card"><h3>El carrito</h3><p>Parque Libertadores, La Victoria, Aragua. Delivery según la zona: te confirmamos el costo por WhatsApp.</p>
-        <div class="links"><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Parque+Libertadores+La+Victoria+Aragua" target="_blank" rel="noopener">Cómo llegar</a><a class="btn g" href="https://www.instagram.com/fercho_doggs/" target="_blank" rel="noopener">@fercho_doggs</a></div></div>
-    </div>
+<section class="visit" id="visita" aria-labelledby="t-vi"><div class="wrap">
+  <div class="sh"><h2 id="t-vi">Horario y ubicación</h2></div>
+  <div class="vgrid">
+    <ul class="hrs" id="hrs"></ul>
+    <div><p>Estamos en el Parque Libertadores, La Victoria, Aragua. Si pides delivery, te confirmamos el costo según tu zona por WhatsApp.</p>
+      <div class="links"><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Parque+Libertadores+La+Victoria+Aragua" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="btn l" href="https://www.instagram.com/fercho_doggs/" target="_blank" rel="noopener">Instagram</a></div></div>
   </div>
-</section>
-<footer><div class="wrap"><img src="m/wordmark.webp" alt="Fercho Doggs" width="120" height="71"><span>WhatsApp 0412-148 2458 · Parque Libertadores, La Victoria</span></div></footer>
+</div></section>
+<footer><div class="wrap"><img src="m/wordmark.webp" alt="Fercho Doggs" width="114" height="68"><span>© Fercho Doggs · Parque Libertadores, La Victoria</span></div></footer>
 
-<!-- ============ BOTONES FLOTANTES, FICHA Y CARRITO ============ -->
 <style>
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:0 max(14px,4vw) calc(env(safe-area-inset-bottom) + 14px);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:0 max(16px,4vw) calc(env(safe-area-inset-bottom) + 16px);display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
 .dock>*{pointer-events:auto}
-.pill{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 20px 0 10px;border-radius:999px;border:0;background:var(--orange);color:var(--ink);font-weight:700;box-shadow:0 16px 40px -8px rgba(255,137,0,.65);transform:translateY(130%);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.pill{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 22px;border-radius:999px;border:0;background:var(--or);color:#140A00;font-weight:600;box-shadow:0 16px 40px -12px rgba(0,0,0,.8);transform:translateY(140%);transition:transform .4s cubic-bezier(.2,1,.3,1)}
 .pill.show{transform:none}
-.pill b{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center}
-.wa{width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 16px 36px -8px rgba(37,211,102,.7)}
-.wa svg{width:30px;height:30px}
-dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:92svh;background:var(--ink2);color:var(--cream);border-radius:28px 28px 0 0;box-shadow:0 -30px 80px rgba(0,0,0,.6);overflow:auto}
-dialog::backdrop{background:rgba(6,4,10,.7);backdrop-filter:blur(6px)}
-dialog[open]{animation:up .4s cubic-bezier(.2,1.2,.4,1)}
-@keyframes up{from{transform:translateY(60px);opacity:0}}
-@media (min-width:720px){dialog{margin:auto;max-width:560px;border-radius:28px}}
-.dl{padding:22px 22px calc(env(safe-area-inset-bottom) + 22px)}
-.dl .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--ink3);font-size:20px}
-.dl h3{font-size:44px;margin:4px 0 6px;padding-right:50px}
-.dl .base{color:var(--mute);font-size:15px;margin:0 0 6px}
-.grp{margin-top:18px}
-.grp>span{display:block;font-weight:700;margin-bottom:10px}
+.pill b{font-weight:700}
+.wa{margin-left:auto;width:56px;height:56px;border-radius:50%;background:#1F1C22;border:1px solid var(--line);color:#57D163;display:grid;place-items:center;box-shadow:0 16px 40px -12px rgba(0,0,0,.8)}
+.wa svg{width:26px;height:26px}
+dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:92svh;background:var(--s1);color:var(--ink);border-radius:24px 24px 0 0;overflow:auto}
+dialog::backdrop{background:rgba(5,4,6,.72)}
+dialog[open]{animation:up .35s cubic-bezier(.2,1,.3,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media (min-width:720px){dialog{margin:auto;max-width:540px;border-radius:24px}}
+.dl{padding:24px 24px calc(env(safe-area-inset-bottom) + 24px)}
+.dl .x{float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--s2);font-size:18px}
+.dl h3{font-size:32px;margin:2px 0 8px;padding-right:50px}
+.dl .hero-ph{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin:6px 0 16px}
+.dl .base{color:var(--mute);font-size:15px;margin:0 0 4px}
+.grp{margin-top:20px}
+.grp>span{display:block;font-weight:600;font-size:14px;margin-bottom:10px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--ink3);font-size:15px}
-.opt[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.opt{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--s2);font-size:14px}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .opt small{opacity:.7;margin-left:6px}
 .qty{display:flex;align-items:center;gap:14px}
-.qty button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--ink3);font-size:22px}
-.qty b{font-size:22px;min-width:24px;text-align:center}
-textarea,input[type=text]{width:100%;font:16px "Instrument Sans",sans-serif;color:var(--cream);background:var(--ink3);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-textarea:focus,input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-.add{width:100%;margin-top:22px}
+.qty button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--s2);font-size:20px}
+.qty b{font-size:20px;min-width:24px;text-align:center}
+textarea,input[type=text]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.add{width:100%;margin-top:24px}
 .line{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
-.line .tx{flex:1}.line b{display:block}.line small{color:var(--mute);display:block;font-size:13px}
-.line .pr{font-weight:700;white-space:nowrap}
-.mini{display:flex;align-items:center;gap:8px;margin-top:8px}
-.mini button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--ink3)}
-.tot{display:flex;justify-content:space-between;font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;margin:18px 0 4px}
-.empty{color:var(--mute);text-align:center;padding:30px 0}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%);background:var(--cream);color:var(--ink);font-weight:700;padding:12px 18px;border-radius:999px;z-index:60;box-shadow:0 14px 30px rgba(0,0,0,.4)}
-.fly{position:fixed;z-index:70;width:22px;height:22px;border-radius:50%;background:var(--orange);pointer-events:none;transition:transform .7s cubic-bezier(.5,-.4,.7,1),opacity .7s}
+.line .tx{flex:1}.line b{display:block;font-weight:600}.line small{color:var(--mute);display:block;font-size:13px}
+.line .pr{font-weight:600;white-space:nowrap}
+.mini{display:flex;align-items:center;gap:10px;margin-top:8px}
+.mini button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--s2)}
+.tot{display:flex;justify-content:space-between;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:26px;margin:18px 0 6px}
+.empty{color:var(--mute);padding:20px 0}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 88px);transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;z-index:60}
+.fly{display:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--s2);margin:14px 0 14px}
+.seg button{min-height:42px;border:0;border-radius:999px;background:none;font-weight:600;font-size:14px;color:var(--mute)}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px}
+.place{display:flex;gap:12px;align-items:center}.place b{display:block;font-weight:600}.place small{color:var(--mute)}
+.pin{width:36px;height:36px;border-radius:50%;background:var(--or);flex:none;position:relative}.pin::after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--s1)}
+.dl h4{font-family:"Inter Tight",sans-serif;font-size:18px;font-weight:700;margin:26px 0 8px;letter-spacing:-.02em}
+.lbl{display:block;font-size:13px;color:var(--mute);margin:6px 0 6px}
+.hint{color:var(--mute);font-size:13px;margin:8px 0 0}.hint.c{text-align:center}
+.lt{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:var(--s2)}
+.pays{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay{text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--s2)}
+.pay b{display:block;font-weight:600;font-size:15px}.pay small{color:var(--mute);font-size:12px}
+.pay[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sum{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.sum div{display:flex;justify-content:space-between;padding:5px 0;color:var(--mute);font-size:15px}
+.sum .t{color:var(--ink);font-family:"Inter Tight",sans-serif;font-weight:800;font-size:22px;padding-top:10px}
+.stick{position:sticky;bottom:calc(env(safe-area-inset-bottom)*-1 - 24px);background:linear-gradient(180deg,rgba(19,17,21,0),var(--s1) 30%);padding:18px 0 4px;margin-top:6px}
+.stick .add{justify-content:space-between;margin-top:0;min-height:56px;padding:0 24px;font-size:16px}
+.ok{text-align:center;padding:20px 0 4px}.ok p{color:var(--mute)}
+.chk{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;background:#57D163;color:#08200C;font-size:36px;font-weight:800;display:grid;place-items:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.ok ol{text-align:left;max-width:320px;margin:18px auto;padding-left:22px;color:var(--mute);line-height:2}.ok ol b{color:var(--ink)}
 </style>
 <div class="dock">
-  <button class="pill" id="pill"><b id="pillN">0</b><span>Ver mi pedido · <span id="pillT">$0</span></span></button>
+  <button class="pill" id="pill"><span>Ver mi pedido</span><b id="pillT">$0</b><span id="pillN" hidden>0</span></button>
   <a class="wa" id="waDock" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
 </div>
 <dialog id="itemDlg"><div class="dl" id="itemBody"></div></dialog>
 <dialog id="cartDlg"><div class="dl" id="cartBody"></div></dialog>
 <div class="toast" id="toast" hidden></div>
-
 <script>
 {
 /* ============ NEGOCIO Y MENÚ (precios del menú del dueño) ============ */
@@ -322,9 +279,7 @@ const MENU=[
  {id:'bebidas',n:'Bebidas',base:'Bien frías. Dinos el sabor en la nota.',q:[],ex:false,items:[
   {id:'ref-1l',n:'Refresco 1 L',d:'Para compartir',p:2.5},{id:'ref-400',n:'Refresco 400 ml',d:'Personal',p:1}]}
 ];
-const CLIPS=[['v-perro','Perros'],['v-burgers','Hamburguesas'],['v-pepito','Pepitos'],['v-shawarma','Shawarmas'],['v-papas','Papas']];
-const TAPE1=['Perros calientes','Hamburguesas','Pepitos','Shawarmas','Papas','Salchipapas'];
-const TAPE2=['Parque Libertadores','La Victoria','Mié a dom desde las 6 pm','Vie y sáb hasta las 3 am'];
+const CLIPS=[['v-burgers','Hamburguesas en la plancha'],['v-perro','Perro con todo'],['v-papas','Papas recién salidas']];
 
 /* ============ utilidades ============ */
 const $=s=>document.querySelector(s);
@@ -348,19 +303,15 @@ function status(){const {d,h}=vzNow();const prev=(d+6)%7;
   const el=$('#status');el.classList.toggle('on',open);
   if(open)el.lastElementChild.textContent='Abierto · hasta las '+until+' am';
   else{let k=d,i=0;while(i<8){if(OPEN[k]&&(i>0||h<OPEN[k][0]))break;k=(k+1)%7;i++}el.lastElementChild.textContent=(i===0?'Abre hoy':i===1?'Abre mañana':'Abre el '+DAYS[k].toLowerCase())+' 6 pm'}
-  $('#today').innerHTML=OPEN[d]?`Hoy: <b>6:00 pm – ${OPEN[d][1]-24}:00 am</b>`:`Hoy descansamos · <b>abrimos el miércoles 6 pm</b>`;
-  $('#hrs').innerHTML=[3,4,5,6,0,1,2].map(k=>`<li class="${k===d?'today':''}"><span>${DAYS[k]}</span><span>${OPEN[k]?'6:00 pm – '+(OPEN[k][1]-24)+':00 am':'Descanso'}</span></li>`).join('');}
+  $('#today').textContent=OPEN[d]?`6:00 pm – ${OPEN[d][1]-24}:00 am`:'Descansamos · abrimos el miércoles a las 6 pm';
+  $('#hrs').innerHTML=[3,4,5,6,0,1,2].map(k=>`<li class="${k===d?'today':''}"><span>${DAYS[k]}</span><span>${OPEN[k]?'6:00 pm – '+(OPEN[k][1]-24)+':00 am':'Cerrado'}</span></li>`).join('');}
 status();setInterval(status,60000);
 
 /* ============ cintas, videos y torre ============ */
-const tapeHTML=a=>{const s=a.map(t=>`<span>${esc(t)}</span>`).join('');return s+s+s+s};
-$('#tape1').innerHTML=tapeHTML(TAPE1);$('#tape2').innerHTML=tapeHTML(TAPE2);
 $('#reel').innerHTML=CLIPS.map(([f,l])=>`<div class="clip"><video muted loop playsinline preload="none" poster="m/${f}.jpg" data-src="m/${f}.mp4"></video><span>${esc(l)}</span></div>`).join('');
 document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{const r=$('#reel');r.scrollBy({left:+b.dataset.sc*r.clientWidth*0.7,behavior:'smooth'})}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
 document.querySelectorAll('.clip video').forEach(v=>io.observe(v));
-const TCOL=['#E9A24E','#C24A2C','#FFC531','#C8564A','#62C04A','#F7CE5B','#F28C7A','#C98BE0','#E9A24E'];
-$('#tower').innerHTML=TCOL.map((c,i)=>`<div class="ly" style="background:${c};width:${74-(i%3)*3}%;animation-delay:${i*0.42}s;translate:${[0,8,-6,4,-10,6,-4,10,0][i]}px 0"></div>`).join('');
 
 /* ============ video de portada: sonido opcional ============ */
 const hv=$('#heroVid');
@@ -375,16 +326,16 @@ addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFr
 
 /* ============ menú ============ */
 $('#tabs').innerHTML=MENU.map((c,i)=>`<a class="tab${i?'':' on'}" href="#c-${c.id}" data-tab="${c.id}">${esc(c.n)}</a>`).join('');
-const PH=new Set(['llanerito','amarillito','perro-especial','puyao','h-sencilla','h-clasica','h-especial','h-2ble','h-chicken','h-chicken-esp','h-bacon','pepiperro','pepito-fercho','shaw-normal','shaw-mixto','papas']);
-$('#cats').innerHTML=MENU.map(c=>`<section class="cat" id="c-${c.id}"><div class="ch"><h3>${esc(c.n)}</h3><span class="n">${c.items.length} ${c.items.length===1?'OPCIÓN':'OPCIONES'}</span></div><p>${esc(c.base)}</p><div class="items">${c.items.map(i=>{const pr=(i.el&&i.el.l.some(o=>o.p!=null)?'<i>desde</i>':'')+money(from(i));
-  return `<article class="card2${PH.has(i.id)?'':' np'}">${PH.has(i.id)?`<div class="ph"><img src="f/${i.id}.webp" alt="${esc(i.n)} de Fercho Doggs" loading="lazy" width="800" height="600"><span class="badge">${pr}</span></div>`:''}<div class="cb"><b>${esc(i.n)}</b><small>${esc(i.d)}</small><span class="pl">${pr}</span><button class="addb" data-item="${i.id}">+ Agregar al pedido</button></div></article>`}).join('')}</div></section>`).join('');
+const PH=new Set(['llanerito','perro-especial','h-sencilla','h-clasica','h-especial','h-2ble','h-chicken','h-chicken-esp','h-bacon','pepito-fercho','shaw-normal','papas']);
+$('#cats').innerHTML=MENU.map(c=>`<section class="cat" id="c-${c.id}"><h3>${esc(c.n)}</h3><p class="base">${esc(c.base)}</p><div class="rows">${c.items.map(i=>{const has=PH.has(i.id),pre=i.el&&i.el.l.some(o=>o.p!=null);
+  return `<button class="rowi${has?'':' nt'}" data-item="${i.id}">${has?`<img class="th" src="f/${i.id}.webp" alt="" loading="lazy" width="84" height="84">`:''}<span><b>${esc(i.n)}</b><small>${esc(i.d)}</small></span><span class="pr">${pre?'<em>desde</em>':''}<strong>${money(from(i))}</strong><span aria-hidden="true">+</span></span></button>`}).join('')}</div></section>`).join('');
 const tabIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(2);document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.tab===id;t.classList.toggle('on',on);if(on)t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})})}}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('.cat').forEach(s=>tabIO.observe(s));
 
 /* ============ ficha del producto ============ */
 let cur=null;
 function openItem(id,ev){const i=ITEMS[id],c=i.cat;cur={id,op:i.el?0:null,quita:[],ex:[],q:1,from:ev};
-  $('#itemBody').innerHTML=`<button class="x" data-close aria-label="Cerrar">×</button><p class="base">${esc(c.n)}</p><h3>${esc(i.n)}</h3><p class="base">${esc(i.d)}. ${esc(c.base)}</p>
+  $('#itemBody').innerHTML=`<button class="x" data-close aria-label="Cerrar">×</button><p class="base">${esc(c.n)}</p><h3>${esc(i.n)}</h3>${PH.has(id)?`<img class="hero-ph" src="f/${id}.webp" alt="">`:''}<p class="base">${esc(i.d)}. ${esc(c.base)}</p>
   ${i.el?`<div class="grp"><span>${esc(i.el.t)}</span><div class="opts">${i.el.l.map((o,k)=>`<button class="opt" data-op="${k}" aria-pressed="${k===0}">${esc(o.n)}${o.p!=null?`<small>${money(o.p)}</small>`:''}</button>`).join('')}</div></div>`:''}
   ${c.q.length?`<div class="grp"><span>¿Le quitamos algo?</span><div class="opts">${c.q.map(q=>`<button class="opt" data-q="${esc(q)}" aria-pressed="false">Sin ${esc(q.toLowerCase())}</button>`).join('')}</div></div>`:''}
   ${c.ex?`<div class="grp"><span>¿Le agregamos algo?</span><div class="opts">${EXTRAS.map(e=>`<button class="opt" data-ex="${esc(e)}" aria-pressed="false">${esc(e)}<small>+${money(EXTRA)}</small></button>`).join('')}</div></div>`:''}
@@ -408,27 +359,35 @@ document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if
 /* ============ pedido ============ */
 let cart=store.get('fd4_cart',[]);
 function add(){const i=ITEMS[cur.id];const line={id:cur.id,op:cur.op,quita:cur.quita,ex:cur.ex,note:($('#note').value||'').trim().slice(0,80),q:cur.q,u:unit()};
-  cart.push(line);save();$('#itemDlg').close();toast(i.n+' al pedido');flyFrom(cur.from);try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
+  cart.push(line);save();$('#itemDlg').close();toast(i.n+' al pedido');try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
 function flyFrom(el){if(!el)return;const r=el.getBoundingClientRect(),t=$('#pill').classList.contains('show')?$('#pill').getBoundingClientRect():$('#cartTop').getBoundingClientRect();
   const d=document.createElement('div');d.className='fly';d.style.left=(r.right-40)+'px';d.style.top=(r.top+r.height/2)+'px';document.body.append(d);
   requestAnimationFrame(()=>{d.style.transform=`translate(${t.left+t.width/2-r.right+40}px,${t.top+t.height/2-r.top-r.height/2}px) scale(.5)`;d.style.opacity=.2});
   setTimeout(()=>{d.remove();const c=$('#cartTop');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')},700)}
 const NM=l=>({perros:'Perro ',hamburguesas:'Hamburguesa ',club:'Club House '}[ITEMS[l.id].cat.id]||'')+ITEMS[l.id].n;
 const total=()=>cart.reduce((s,l)=>s+l.u*l.q,0),count=()=>cart.reduce((s,l)=>s+l.q,0);
-function save(){store.set('fd4_cart',cart);const n=count();$('#cartCount').textContent=n;$('#pillN').textContent=n;$('#pillT').textContent=money(total());$('#pill').classList.toggle('show',n>0);if($('#cartDlg').open)drawCart()}
+function save(){store.set('fd4_cart',cart);const n=count();$('#cartCount').textContent=n;$('#pillN').textContent=n;$('#pillT').textContent=money(total());$('#pill').classList.toggle('show',n>0);$('#pill').firstElementChild.textContent='Ver mi pedido ('+n+')';if($('#cartDlg').open)drawCart()}
 function desc(l){const i=ITEMS[l.id];const p=[];if(i.el)p.push(i.el.l[l.op].n);if(l.quita.length)p.push('sin '+l.quita.map(x=>x.toLowerCase()).join(', '));if(l.ex.length)p.push('extra '+l.ex.map(x=>x.toLowerCase()).join(', '));if(l.note)p.push(l.note);return p.join(' · ')}
 let form=store.get('fd4_form',{name:'',mode:'retiro',addr:'',pay:'Pago móvil'});
+const PAYS=[['Pago móvil','Bs a tasa BCV'],['Efectivo $','Dólares en mano'],['Efectivo Bs','Bolívares en mano'],['Zelle','Te pasamos los datos']];
 function drawCart(){
-  if(!cart.length){$('#cartBody').innerHTML='<button class="x" data-close aria-label="Cerrar">×</button><h3>Tu pedido</h3><p class="empty">Todavía no has agregado nada. Mira el menú y toca lo que te provoque.</p><a class="btn o add" href="#menu" data-close>Ver el menú</a>';return}
-  $('#cartBody').innerHTML=`<button class="x" data-close aria-label="Cerrar">×</button><h3>Tu pedido</h3>
-  ${cart.map((l,k)=>`<div class="line"><div class="tx"><b>${esc(NM(l))}</b><small>${esc(desc(l))}</small><div class="mini"><button data-m="${k}" aria-label="Menos">−</button><span>${l.q}</span><button data-p="${k}" aria-label="Más">+</button></div></div><span class="pr">${money(l.u*l.q)}</span></div>`).join('')}
-  <div class="tot"><span>Total</span><span>${money(total())}</span></div><p class="base">Pagas en dólares o en bolívares a tasa BCV del día. Te confirmamos por WhatsApp.</p>
-  <div class="grp"><span>Tu nombre</span><input type="text" id="fName" maxlength="40" value="${esc(form.name)}" autocomplete="given-name"></div>
-  <div class="grp"><span>¿Cómo lo quieres?</span><div class="opts" id="fMode">${[['retiro','Lo busco en el parque'],['delivery','Delivery']].map(([v,t])=>`<button class="opt" data-mode="${v}" aria-pressed="${form.mode===v}">${t}</button>`).join('')}</div></div>
-  ${form.mode==='delivery'?`<div class="grp"><span>Dirección y referencia</span><textarea id="fAddr" rows="2" maxlength="160">${esc(form.addr)}</textarea></div>`:''}
-  <div class="grp"><span>Forma de pago</span><div class="opts" id="fPay">${['Pago móvil','Efectivo en dólares','Efectivo en bolívares','Zelle'].map(v=>`<button class="opt" data-pay="${v}" aria-pressed="${form.pay===v}">${v}</button>`).join('')}</div></div>
-  <a class="btn o add" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>`;
+  if(!cart.length){$('#cartBody').innerHTML='<button class="x" data-close aria-label="Cerrar">×</button><h3>Tu pedido</h3><p class="empty">Todavía no agregaste nada. Elige algo del menú y aparecerá aquí.</p><a class="btn o add" href="#menu" data-close>Ver el menú</a>';return}
+  const sub=total();
+  $('#cartBody').innerHTML=`<button class="x" data-close aria-label="Cerrar">×</button><h3>Finalizar pedido</h3>
+  <div class="seg" role="radiogroup" aria-label="Entrega">${[['retiro','Recoger en el parque'],['delivery','Delivery']].map(([v,t])=>`<button role="radio" data-mode="${v}" aria-checked="${form.mode===v}">${t}</button>`).join('')}</div>
+  <div class="box">${form.mode==='delivery'
+    ?`<label class="lbl" for="fAddr">Dirección de entrega</label><textarea id="fAddr" rows="2" maxlength="160" placeholder="Calle, casa y punto de referencia">${esc(form.addr)}</textarea><p class="hint">El costo del delivery depende de la zona y te lo confirmamos por WhatsApp.</p>`
+    :`<div class="place"><span class="pin" aria-hidden="true"></span><div><b>Parque Libertadores</b><small>La Victoria, Aragua · listo en 15–25 min aprox.</small></div></div>`}</div>
+  <h4>Tu pedido</h4>
+  ${cart.map((l,k)=>`<div class="line">${PH.has(l.id)?`<img class="lt" src="f/${l.id}.webp" alt="">`:'<span class="lt ph0"></span>'}<div class="tx"><b>${esc(NM(l))}</b><small>${esc(desc(l))||'Como viene'}</small><div class="mini"><button data-m="${k}" aria-label="Quitar uno">−</button><span>${l.q}</span><button data-p="${k}" aria-label="Agregar uno">+</button></div></div><span class="pr">${money(l.u*l.q)}</span></div>`).join('')}
+  <h4>Tus datos</h4>
+  <label class="lbl" for="fName">Nombre</label><input type="text" id="fName" maxlength="40" value="${esc(form.name)}" autocomplete="given-name" placeholder="¿A nombre de quién?">
+  <h4>Forma de pago</h4>
+  <div class="pays">${PAYS.map(([v,s])=>`<button class="pay" data-pay="${v}" aria-pressed="${form.pay===v}"><b>${v}</b><small>${s}</small></button>`).join('')}</div>
+  <div class="sum"><div><span>Productos</span><span>${money(sub)}</span></div><div><span>Delivery</span><span>${form.mode==='delivery'?'Según zona':'Gratis'}</span></div><div class="t"><span>Total</span><span>${money(sub)}${form.mode==='delivery'?' + delivery':''}</span></div></div>
+  <div class="stick"><a class="btn o add" id="send" href="#" target="_blank" rel="noopener"><span>Confirmar pedido</span><span>${money(sub)}</span></a><p class="hint c">Se abre WhatsApp con tu pedido listo. Ahí confirmamos y te enviamos los datos de pago.</p></div>`;
   syncLink()}
+function done(){$('#cartBody').innerHTML=`<button class="x" data-close aria-label="Cerrar">×</button><div class="ok"><div class="chk" aria-hidden="true">✓</div><h3>¡Pedido enviado!</h3><p>Termina de enviarlo en WhatsApp. Te respondemos con la confirmación y los datos de pago.</p><ol><li><b>Envías</b> el mensaje en WhatsApp</li><li><b>Confirmamos</b> disponibilidad y total</li><li><b>Pagas</b> y lo preparamos al momento</li></ol><button class="btn l add" data-close>Seguir viendo el menú</button></div>`}
 function msg(){const L=['*Pedido Fercho Doggs*','',...cart.map(l=>`• ${l.q} × ${NM(l)}${desc(l)?' ('+desc(l)+')':''} — ${money(l.u*l.q)}`),'',`*Total: ${money(total())}*`,'',`Nombre: ${form.name||'-'}`,form.mode==='delivery'?`Delivery a: ${form.addr||'-'}`:'Lo busco en el Parque Libertadores',`Pago: ${form.pay}`];return L.join('\n')}
 function syncLink(){const s=$('#send');if(s)s.href=waLink(msg())}
 $('#cartBody').addEventListener('input',e=>{if(e.target.id==='fName')form.name=e.target.value;if(e.target.id==='fAddr')form.addr=e.target.value;store.set('fd4_form',form);syncLink()});
@@ -439,7 +398,8 @@ $('#cartBody').addEventListener('click',e=>{const b=e.target.closest('button,a')
   if(b.dataset.mode){form.mode=b.dataset.mode;store.set('fd4_form',form);drawCart();return}
   if(b.dataset.pay){form.pay=b.dataset.pay;store.set('fd4_form',form);drawCart();return}
   if(b.id==='send'){if(!form.name.trim()){e.preventDefault();toast('Escribe tu nombre para el pedido');$('#fName').focus();return}
-    if(form.mode==='delivery'&&!form.addr.trim()){e.preventDefault();toast('Falta la dirección del delivery');$('#fAddr').focus();return}}});
+    if(form.mode==='delivery'&&!form.addr.trim()){e.preventDefault();toast('Falta la dirección del delivery');$('#fAddr').focus();return}
+    setTimeout(()=>{cart=[];save();done()},300)}});
 const openCart=()=>{drawCart();$('#cartDlg').showModal()};
 $('#pill').addEventListener('click',openCart);$('#cartTop').addEventListener('click',openCart);
 save();
