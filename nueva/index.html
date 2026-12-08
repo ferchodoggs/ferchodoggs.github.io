@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fercho Doggs · Pide aquí</title>
+<meta name="description" content="Perros calientes, hamburguesas, pepitos, shawarmas y papas en el Parque Libertadores, La Victoria. Arma tu pedido y envíalo por WhatsApp.">
+<meta name="theme-color" content="#0C0812">
+<meta property="og:title" content="Fercho Doggs · Pide aquí">
+<meta property="og:description" content="Street food del Parque Libertadores, La Victoria. Pide por WhatsApp.">
+<meta property="og:image" content="https://ferchodoggs.github.io/assets/og-ferchodoggs.jpg">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="m/hero.jpg">
+<style>
+/* VOZ: puesto de comida callejera de noche, con calle y actitud.
+   IDEA: un cartel de neón del parque que se enciende: video real, sellos flotantes y una cinta que corre.
+   COLOR: tinta casi negra, morado de la marca, naranja para pedir, crema para leer; lima solo de chispa.
+   TIPO: Big Shoulders para gritar, Instrument Sans para leer, Instrument Serif itálica para el guiño.
+   ESTRUCTURA: video a pantalla completa → cinta → videos de la plancha → menú con pestañas fijas → juego → dónde y cuándo. */
+:root{--ink:#0C0812;--ink2:#160E22;--ink3:#21152F;--line:rgba(255,244,223,.12);--cream:#FFF4DF;--mute:rgba(255,244,223,.68);--orange:#FF8900;--orange2:#FFA53A;--purple:#6E2BD9;--deep:#1B0B33;--lime:#C7F43A;--r:22px;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:128px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.55 "Instrument Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:.92;margin:0;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+em.s{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;color:var(--orange);letter-spacing:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(18px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:0;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s cubic-bezier(.2,1.6,.4,1),box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.btn.o{background:var(--orange);color:var(--ink);box-shadow:0 14px 40px -10px rgba(255,137,0,.7)}
+.btn.g{background:rgba(255,244,223,.1);border:1px solid rgba(255,244,223,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ic{width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ CABECERA ============ -->
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:40;padding-top:env(safe-area-inset-top);transition:background .3s,backdrop-filter .3s}
+.top.solid{background:rgba(12,8,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.top .logo img{height:46px;width:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(12,8,18,.55);border:1px solid var(--line);white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:#8A8296;box-shadow:0 0 0 0 transparent}
+.status.on i{background:var(--lime);animation:beat 1.6s infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(199,244,58,.7)}70%{box-shadow:0 0 0 9px rgba(199,244,58,0)}100%{box-shadow:0 0 0 0 rgba(199,244,58,0)}}
+.cartbtn{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(12,8,18,.55);display:grid;place-items:center}
+.cartbtn b{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--orange);color:var(--ink);font-size:12px;display:grid;place-items:center}
+.cartbtn.bump{animation:bump .45s cubic-bezier(.2,1.8,.4,1)}
+@keyframes bump{40%{transform:scale(1.22) rotate(-8deg)}}
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Fercho Doggs, inicio"><img src="m/wordmark.webp" alt="Fercho Doggs" width="200" height="119"></a>
+    <span class="status" id="status"><i></i><span>Calculando horario…</span></span>
+    <button class="cartbtn" id="cartTop" aria-label="Ver mi pedido"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<!-- ============ PORTADA CON VIDEO ============ -->
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.tri{position:absolute;inset:0;z-index:-2;display:flex}.hero .tri video{position:static;flex:1;width:33.34%;height:100%;object-fit:cover;transform:none}.hero .tri video+video{border-left:2px solid var(--ink)}
+@media (max-width:899px){.tri{display:none}}@media (min-width:900px){#heroVid,.hero .poster{display:none}}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,8,18,.55) 0%,rgba(12,8,18,0) 22%,rgba(12,8,18,.1) 45%,rgba(12,8,18,.9) 78%,var(--ink) 100%)}
+.hero .wrap{width:100%;padding-bottom:calc(env(safe-area-inset-bottom) + 42px)}
+.kick{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.04em;background:var(--purple);padding:6px 12px;border-radius:8px;transform:rotate(-2deg);margin-bottom:14px}
+.hero h1{font-size:clamp(58px,15.5vw,160px);text-shadow:0 10px 40px rgba(0,0,0,.45)}
+.hero h1 em.s{display:block;font-size:.42em;line-height:1.1;margin-top:4px}
+.hero p{max-width:520px;color:var(--mute);font-size:17px;margin:16px 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.float{position:absolute;z-index:1;pointer-events:none}
+.masc{right:max(2vw,8px);top:96px;width:clamp(120px,30vw,260px);animation:bob 4.5s ease-in-out infinite;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
+@keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
+.stamp{font:900 15px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;padding:12px 16px;border-radius:14px;background:var(--cream);color:var(--ink);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.st1{left:max(4vw,14px);top:132px;transform:rotate(-7deg);animation:sway 5s ease-in-out infinite}
+.st2{right:max(5vw,14px);top:calc(96px + clamp(120px,30vw,260px));background:var(--orange);transform:rotate(6deg);animation:sway 6s ease-in-out infinite reverse}
+@keyframes sway{50%{translate:0 -10px;rotate:3deg}}
+.sound{position:absolute;right:max(18px,4vw);bottom:calc(env(safe-area-inset-bottom) + 42px);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(12,8,18,.5);display:grid;place-items:center;z-index:2}
+@media (max-width:600px){.st2{display:none}.st1{display:none}.masc{width:118px;top:calc(env(safe-area-inset-top) + 86px);right:10px}.sound{bottom:auto;top:calc(env(safe-area-inset-top) + 86px);left:18px;right:auto}}
+</style>
+<section class="hero" id="inicio">
+  <img class="poster" src="m/hero.jpg" alt="" aria-hidden="true">
+  <video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="m/hero.jpg"><source src="m/hero.mp4" type="video/mp4"></video>
+  <div class="tri" id="tri" aria-hidden="true"></div>
+  <img class="float masc" src="m/mascota.webp" alt="" aria-hidden="true">
+  <span class="float stamp st1">Parque Libertadores</span>
+  <span class="float stamp st2">Vie y sáb hasta las 3 am</span>
+  <div class="wrap">
+    <span class="kick">La Victoria · Aragua</span>
+    <h1>El perro<br>del parque<em class="s">recién salido de la plancha</em></h1>
+    <p>Perros, hamburguesas, pepitos, shawarmas y papas. Arma tu pedido aquí y nos llega directo al WhatsApp.</p>
+    <div class="cta">
+      <a class="btn o" href="#menu">Ver el menú y pedir</a>
+      <a class="btn g" id="waHero" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Escríbenos</a>
+    </div>
+  </div>
+  <button class="sound" id="snd" aria-label="Activar sonido del video"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="sndx" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+</section>
+
+<!-- ============ CINTA ============ -->
+<style>
+.tape{position:relative;z-index:3;background:var(--orange);color:var(--ink);transform:rotate(-2.2deg);margin:-10px -20px 0;padding:14px 0;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.tape.b{background:var(--purple);color:var(--cream);transform:rotate(1.6deg);margin-top:-34px;z-index:2}
+.tape div{display:flex;width:max-content;animation:run 22s linear infinite}
+.tape.b div{animation-direction:reverse;animation-duration:28s}
+.tape span{font:900 clamp(24px,5vw,40px)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;padding:0 18px;white-space:nowrap}
+.tape span::after{content:"✦";margin-left:36px;font-size:.6em;vertical-align:middle}
+@keyframes run{to{transform:translateX(-50%)}}
+</style>
+<div class="tape" aria-hidden="true"><div id="tape1"></div></div>
+<div class="tape b" aria-hidden="true"><div id="tape2"></div></div>
+
+<!-- ============ VIDEOS DE LA PLANCHA ============ -->
+<style>
+.live{padding:84px 0 40px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.head h2{font-size:clamp(44px,10vw,88px)}
+.head p{color:var(--mute);margin:10px 0 0;max-width:420px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--ink2)}
+.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(18px,4vw) 20px;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.clip{flex:none;width:clamp(210px,58vw,290px);aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;position:relative;scroll-snap-align:center;background:var(--ink2);box-shadow:0 24px 50px -20px rgba(0,0,0,.8);transform:rotate(var(--rot,0deg));transition:transform .4s}
+.clip:nth-child(odd){--rot:-1.4deg}.clip:nth-child(even){--rot:1.2deg}
+.clip:hover{transform:rotate(0) scale(1.02)}
+.clip video{width:100%;height:100%;object-fit:cover}
+.clip span{position:absolute;left:12px;bottom:12px;font:900 22px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;background:rgba(12,8,18,.7);padding:8px 12px;border-radius:10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@media (max-width:600px){.arrows{display:none}}
+</style>
+<section class="live" aria-labelledby="t-live">
+  <div class="wrap head">
+    <div><h2 id="t-live">Así sale <em class="s">de la plancha</em></h2><p>Videos reales del carrito en el Parque Libertadores. Nada de fotos de catálogo.</p></div>
+    <div class="arrows"><button aria-label="Anterior" data-sc="-1">‹</button><button aria-label="Siguiente" data-sc="1">›</button></div>
+  </div>
+  <div class="reel" id="reel"></div>
+</section>
+
+<!-- ============ MENÚ ============ -->
+<style>
+.menu{padding:40px 0 30px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top) + 68px);z-index:30;background:rgba(12,8,18,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabs .row{display:flex;gap:8px;overflow-x:auto;padding:12px max(18px,4vw);scrollbar-width:none}
+.tabs .row::-webkit-scrollbar{display:none}
+.tab{text-decoration:none;display:inline-flex;align-items:center;flex:none;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--ink2);font-weight:600;font-size:14px;white-space:nowrap}
+.tab.on{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+.cat{padding-top:44px}
+.banner{position:relative;border-radius:28px;overflow:hidden;min-height:clamp(220px,46vw,380px);display:flex;align-items:flex-end;isolation:isolate;margin-bottom:8px}
+.banner img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;z-index:-2;will-change:transform}
+.banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,8,18,0) 20%,rgba(12,8,18,.7) 55%,rgba(12,8,18,.96))}
+.banner div{padding:22px}
+.banner h3,.plain h3{font-size:clamp(38px,10.5vw,96px)}
+.banner p,.plain p{margin:8px 0 0;color:var(--mute);max-width:560px}
+.plain{padding:6px 0 10px;border-top:2px solid var(--orange);margin-top:10px}
+.plain h3{margin-top:18px}
+.from{display:inline-block;margin-top:10px;font-weight:700;font-size:13px;background:var(--cream);color:var(--ink);padding:6px 10px;border-radius:8px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin-top:14px}
+.item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 16px 16px 18px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,var(--ink2),#120B1C);transition:transform .2s,border-color .2s}
+.item:hover{border-color:rgba(255,137,0,.5);transform:translateY(-2px)}
+.item:active{transform:scale(.98)}
+.item .tx{flex:1}
+.item b{display:block;font-size:18px;line-height:1.2}
+.item small{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:3px}
+.item .pr{font:900 24px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--orange);white-space:nowrap;margin-top:8px;display:block}
+.item .pr i{font:500 12px "Instrument Sans",sans-serif;color:var(--mute);font-style:normal;margin-right:4px}
+.plus{flex:none;width:46px;height:46px;border-radius:50%;background:var(--orange);color:var(--ink);display:grid;place-items:center;font-size:26px;font-weight:700;box-shadow:0 10px 24px -8px rgba(255,137,0,.8)}
+.note{color:var(--mute);font-size:14px;margin:16px 0 0}
+</style>
+<section class="menu" id="menu" aria-labelledby="t-menu">
+  <div class="wrap"><div class="head"><div><h2 id="t-menu">El menú <em class="s">sin enredos</em></h2><p>Toca lo que te provoca, ajústalo a tu gusto y envía el pedido por WhatsApp. Precios en dólares; pagas también en bolívares a tasa BCV del día.</p></div></div></div>
+  <nav class="tabs" aria-label="Categorías"><div class="row" id="tabs"></div></nav>
+  <div class="wrap" id="cats"></div>
+</section>
+
+<!-- ============ JUEGO ============ -->
+<style>
+.game{padding:70px 0}
+.gbox{position:relative;border-radius:32px;overflow:hidden;background:radial-gradient(120% 90% at 80% 10%,#3A1766 0%,var(--deep) 55%,#0E0619 100%);padding:clamp(26px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;border:1px solid rgba(123,63,228,.4)}
+.gbox h2{font-size:clamp(46px,9vw,92px)}
+.gbox p{color:var(--mute);max-width:420px;margin:14px 0 22px}
+.tower{position:relative;height:300px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding-bottom:20px}
+.tower::after{content:"";position:absolute;bottom:8px;width:78%;height:16px;border-radius:50%;background:#EDE6F5;box-shadow:0 14px 30px rgba(123,63,228,.6)}
+.ly{height:24px;border-radius:12px;margin-top:-2px;border:1.5px solid rgba(12,8,18,.5);position:relative;z-index:1;animation:fall 6s cubic-bezier(.3,1.5,.5,1) infinite both}
+@keyframes fall{0%{transform:translateY(-260px);opacity:0}8%{opacity:1}14%,88%{transform:none;opacity:1}100%{opacity:0}}
+@media (max-width:700px){.gbox{grid-template-columns:1fr}.tower{height:240px}}
+</style>
+<section class="game" aria-labelledby="t-game">
+  <div class="wrap"><div class="gbox">
+    <div>
+      <span class="kick" style="background:var(--lime);color:var(--ink)">Mientras esperas</span>
+      <h2 id="t-game">Arma el perro <em class="s">más alto</em></h2>
+      <p>Toca para soltar cada ingrediente. Lo que sobresale se corta. Si lo pones exacto, sumas combo. Tiene salsa de fondo.</p>
+      <a class="btn o" href="../juego/">Jugar ahora</a>
+    </div>
+    <div class="tower" id="tower" aria-hidden="true"></div>
+  </div></div>
+</section>
+
+<!-- ============ DÓNDE Y CUÁNDO ============ -->
+<style>
+.where{padding:40px 0 140px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card{border-radius:24px;border:1px solid var(--line);background:var(--ink2);padding:24px}
+.card h3{font-size:40px;margin-bottom:12px}
+.hrs{list-style:none;margin:0;padding:0}
+.hrs li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hrs li:last-child{border:0}
+.hrs li span:last-child{white-space:nowrap;font-weight:600}
+.hrs li.today{color:var(--orange)}
+.hrs li.today span:first-child::after{content:" · hoy";font-weight:700}
+.card p{color:var(--mute);margin:0 0 16px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+footer{border-top:1px solid var(--line);padding:30px 0 calc(env(safe-area-inset-bottom) + 120px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+footer img{height:40px;width:auto}
+</style>
+<section class="where" aria-labelledby="t-where">
+  <div class="wrap">
+    <div class="head"><h2 id="t-where">Dónde <em class="s">y cuándo</em></h2></div>
+    <div class="wgrid">
+      <div class="card"><h3>Horario</h3><ul class="hrs" id="hrs"></ul></div>
+      <div class="card"><h3>El carrito</h3><p>Parque Libertadores, La Victoria, Aragua. Delivery según la zona: te confirmamos el costo por WhatsApp.</p>
+        <div class="links"><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Parque+Libertadores+La+Victoria+Aragua" target="_blank" rel="noopener">Cómo llegar</a><a class="btn g" href="https://www.instagram.com/fercho_doggs/" target="_blank" rel="noopener">@fercho_doggs</a></div></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><img src="m/wordmark.webp" alt="Fercho Doggs" width="120" height="71"><span>WhatsApp 0412-148 2458 · Parque Libertadores, La Victoria</span></div></footer>
+
+<!-- ============ BOTONES FLOTANTES, FICHA Y CARRITO ============ -->
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:0 max(14px,4vw) calc(env(safe-area-inset-bottom) + 14px);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.dock>*{pointer-events:auto}
+.pill{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 20px 0 10px;border-radius:999px;border:0;background:var(--orange);color:var(--ink);font-weight:700;box-shadow:0 16px 40px -8px rgba(255,137,0,.65);transform:translateY(130%);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.pill.show{transform:none}
+.pill b{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center}
+.wa{width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 16px 36px -8px rgba(37,211,102,.7)}
+.wa svg{width:30px;height:30px}
+dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:92svh;background:var(--ink2);color:var(--cream);border-radius:28px 28px 0 0;box-shadow:0 -30px 80px rgba(0,0,0,.6);overflow:auto}
+dialog::backdrop{background:rgba(6,4,10,.7);backdrop-filter:blur(6px)}
+dialog[open]{animation:up .4s cubic-bezier(.2,1.2,.4,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+@media (min-width:720px){dialog{margin:auto;max-width:560px;border-radius:28px}}
+.dl{padding:22px 22px calc(env(safe-area-inset-bottom) + 22px)}
+.dl .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--ink3);font-size:20px}
+.dl h3{font-size:44px;margin:4px 0 6px;padding-right:50px}
+.dl .base{color:var(--mute);font-size:15px;margin:0 0 6px}
+.grp{margin-top:18px}
+.grp>span{display:block;font-weight:700;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--ink3);font-size:15px}
+.opt[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.opt small{opacity:.7;margin-left:6px}
+.qty{display:flex;align-items:center;gap:14px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--ink3);font-size:22px}
+.qty b{font-size:22px;min-width:24px;text-align:center}
+textarea,input[type=text]{width:100%;font:16px "Instrument Sans",sans-serif;color:var(--cream);background:var(--ink3);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea:focus,input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.add{width:100%;margin-top:22px}
+.line{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .tx{flex:1}.line b{display:block}.line small{color:var(--mute);display:block;font-size:13px}
+.line .pr{font-weight:700;white-space:nowrap}
+.mini{display:flex;align-items:center;gap:8px;margin-top:8px}
+.mini button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--ink3)}
+.tot{display:flex;justify-content:space-between;font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;margin:18px 0 4px}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%);background:var(--cream);color:var(--ink);font-weight:700;padding:12px 18px;border-radius:999px;z-index:60;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.fly{position:fixed;z-index:70;width:22px;height:22px;border-radius:50%;background:var(--orange);pointer-events:none;transition:transform .7s cubic-bezier(.5,-.4,.7,1),opacity .7s}
+</style>
+<div class="dock">
+  <button class="pill" id="pill"><b id="pillN">0</b><span>Ver mi pedido · <span id="pillT">$0</span></span></button>
+  <a class="wa" id="waDock" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+</div>
+<dialog id="itemDlg"><div class="dl" id="itemBody"></div></dialog>
+<dialog id="cartDlg"><div class="dl" id="cartBody"></div></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+/* ============ NEGOCIO Y MENÚ (precios del menú del dueño) ============ */
+const WA='584121482458', EXTRA=4.5;
+const QUITA={perros:['Cebolla','Papas','Ensalada','Salsas'],pan:['Cebolla','Papas','Lechuga','Tomate','Salsas'],burger:['Cebolla','Papas','Lechuga','Tomate','Pepinillo','Salsas'],club:['Lechuga','Tomate','Salsas'],papas:['Salsas']};
+const EXTRAS=['Queso amarillo','Tocineta','Huevo'];
+const P='../assets/p/';
+const MENU=[
+ {id:'perros',n:'Perros calientes',img:P+'cat-perros-2.webp',base:'Todos llevan pan, salchicha tipo Wiener, ensalada, cebolla, papitas y salsas.',q:QUITA.perros,ex:true,items:[
+  {id:'llanerito',n:'Llanerito',d:'Queso blanco',p:2.5},{id:'amarillito',n:'Amarillito',d:'Queso amarillo',p:3.5},
+  {id:'perro-especial',n:'Especial',d:'Queso amarillo, tocineta y pepinillo',p:4.5},{id:'puyao',n:'Puyao',d:'Queso amarillo, tocineta, pepinillo y huevos',p:5.5}]},
+ {id:'hamburguesas',n:'Hamburguesas',img:P+'g5.webp',base:'Todas llevan pan brioche, proteína, lechuga, tomate, cebolla morada, pepinillo, papitas y salsas.',q:QUITA.burger,ex:true,items:[
+  {id:'h-sencilla',n:'Sencilla',d:'Carne',p:6},{id:'h-clasica',n:'Clásica',d:'Carne, queso amarillo y tocineta',p:7},
+  {id:'h-especial',n:'Especial',d:'Carne o pollo, doble tocineta, doble huevo y queso amarillo',p:9,el:{t:'¿Carne o pollo?',l:[{n:'Carne'},{n:'Pollo'}]}},
+  {id:'h-2ble',n:'2ble',d:'Doble carne, queso amarillo y tocineta',p:11},{id:'h-chicken',n:'Chicken',d:'Pollo',p:7},
+  {id:'h-chicken-esp',n:'Chicken Especial',d:'Pollo, queso amarillo y tocineta',p:8},
+  {id:'h-bacon',n:'Bacon Cheese',d:'Doble carne, doble queso amarillo, doble tocineta y pepinillo',p:12},
+  {id:'h-mixta',n:'Mixta',d:'Carne y pollo, queso amarillo y tocineta',p:11},
+  {id:'h-burriao',n:'Fercho Burriao',d:'Carne, pollo, chuleta ahumada, huevo, queso amarillo y tocineta',p:14}]},
+ {id:'pepitos',n:'Pepitos',img:P+'g2.webp',base:'Todos llevan pan campesino, lechuga, tomate, cebolla, proteína, papitas, queso amarillo, tocineta y salsas.',q:QUITA.pan,ex:true,items:[
+  {id:'pepiperro',n:'Pepiperro',d:'Pan de perro con carne, pollo o mixto',p:6.5,el:{t:'¿Qué proteína?',l:[{n:'Carne'},{n:'Pollo'},{n:'Mixto'}]}},
+  {id:'medio-pepito',n:'½ Pepito',d:'Pollo, carne o mixto',el:{t:'¿Qué proteína?',l:[{n:'Pollo',p:10},{n:'Carne',p:11},{n:'Mixto',p:12}]}},
+  {id:'pepito-fercho',n:'Pepito Fercho',d:'El pepito completo. Pollo, carne o mixto',el:{t:'¿Qué proteína?',l:[{n:'Pollo',p:20},{n:'Carne',p:22},{n:'Mixto',p:24}]}}]},
+ {id:'shawarmas',n:'Shawarmas',img:P+'g4.webp',base:'Todos llevan pan árabe, lechuga, tomate, cebolla, proteína, papitas, queso amarillo, tocineta y salsas.',q:QUITA.pan,ex:true,items:[
+  {id:'shaw-normal',n:'Shaw Normal',d:'Pollo o carne',el:{t:'¿Qué proteína?',l:[{n:'Pollo',p:10},{n:'Carne',p:11}]}},{id:'shaw-mixto',n:'Shaw Mixto',d:'Carne y pollo',p:12}]},
+ {id:'club',n:'Club House',base:'4 piezas con papas fritas y 3 salsas básicas.',q:QUITA.club,ex:true,items:[
+  {id:'club-sencillo',n:'Sencillo',d:'Pan de sándwich, jamón, queso amarillo, huevo, tomate y lechuga',p:10},
+  {id:'club-especial',n:'Especial',d:'Tocineta, jamón, queso amarillo, huevo, tomate, lechuga y maíz, coronado con carne y pollo',p:15}]},
+ {id:'papas',n:'Papas y salchipapas',img:P+'cat-papas.webp',base:'Bien crujientes, con salsas.',q:QUITA.papas,ex:false,items:[
+  {id:'papas',n:'Papas fritas',d:'Con salsas, queso amarillo y topping de tocineta',el:{t:'¿Qué tamaño?',l:[{n:'100 gr',p:2.5},{n:'300 gr',p:5.5},{n:'500 gr',p:9.5}]}},
+  {id:'salchi-peq',n:'Salchipapa Pequeña',d:'300 gr de papas, salchichas y salsas',p:7.5},
+  {id:'salchi-gde',n:'Salchipapa Grande',d:'500 gr de papas, salchichas, proteína, queso amarillo, salsas y tocineta',p:13,el:{t:'¿Qué proteína?',l:[{n:'Carne'},{n:'Pollo'},{n:'Mixto'}]}}]},
+ {id:'bebidas',n:'Bebidas',base:'Bien frías. Dinos el sabor en la nota.',q:[],ex:false,items:[
+  {id:'ref-1l',n:'Refresco 1 L',d:'Para compartir',p:2.5},{id:'ref-400',n:'Refresco 400 ml',d:'Personal',p:1}]}
+];
+const CLIPS=[['v-perro','Perros'],['v-burgers','Hamburguesas'],['v-pepito','Pepitos'],['v-shawarma','Shawarmas'],['v-papas','Papas']];
+const TAPE1=['Perros calientes','Hamburguesas','Pepitos','Shawarmas','Papas','Salchipapas'];
+const TAPE2=['Parque Libertadores','La Victoria','Mié a dom desde las 6 pm','Vie y sáb hasta las 3 am'];
+
+/* ============ utilidades ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(Math.round(n*100)%100?n.toFixed(2).replace('.',','):String(Math.round(n)));
+const ITEMS={};MENU.forEach(c=>c.items.forEach(i=>ITEMS[i.id]={...i,cat:c}));
+const from=i=>i.el&&i.el.l.some(o=>o.p!=null)?Math.min(...i.el.l.map(o=>o.p)):i.p;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,1800)}
+$('#waHero').href=$('#waDock').href=waLink('¡Epa, Fercho Doggs! Quiero hacer un pedido.');
+
+/* ============ horario (hora de Venezuela) ============ */
+const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const OPEN={0:[18,25],3:[18,25],4:[18,25],5:[18,27],6:[18,27]};
+function vzNow(){const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Caracas',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=k=>f.find(p=>p.type===k).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),h:+g('hour')%24+(+g('minute'))/60}}
+function status(){const {d,h}=vzNow();const prev=(d+6)%7;
+  let open=false,until='';
+  if(OPEN[d]&&h>=OPEN[d][0]){open=true;until=OPEN[d][1]-24}
+  else if(OPEN[prev]&&h<OPEN[prev][1]-24){open=true;until=OPEN[prev][1]-24}
+  const el=$('#status');el.classList.toggle('on',open);
+  if(open)el.lastElementChild.textContent='Abierto · hasta las '+until+' am';
+  else{let k=d,i=0;while(i<8){if(OPEN[k]&&(i>0||h<OPEN[k][0]))break;k=(k+1)%7;i++}el.lastElementChild.textContent=(i===0?'Abre hoy':i===1?'Abre mañana':'Abre el '+DAYS[k].toLowerCase())+' 6 pm'}
+  $('#hrs').innerHTML=[3,4,5,6,0,1,2].map(k=>`<li class="${k===d?'today':''}"><span>${DAYS[k]}</span><span>${OPEN[k]?'6:00 pm – '+(OPEN[k][1]-24)+':00 am':'Descanso'}</span></li>`).join('');}
+status();setInterval(status,60000);
+
+/* ============ cintas, videos y torre ============ */
+const tapeHTML=a=>{const s=a.map(t=>`<span>${esc(t)}</span>`).join('');return s+s+s+s};
+$('#tape1').innerHTML=tapeHTML(TAPE1);$('#tape2').innerHTML=tapeHTML(TAPE2);
+$('#reel').innerHTML=CLIPS.map(([f,l])=>`<div class="clip"><video muted loop playsinline preload="none" poster="m/${f}.jpg" data-src="m/${f}.mp4"></video><span>${esc(l)}</span></div>`).join('');
+document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{const r=$('#reel');r.scrollBy({left:+b.dataset.sc*r.clientWidth*0.7,behavior:'smooth'})}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+document.querySelectorAll('.clip video').forEach(v=>io.observe(v));
+const TCOL=['#E9A24E','#C24A2C','#FFC531','#C8564A','#62C04A','#F7CE5B','#F28C7A','#C98BE0','#E9A24E'];
+$('#tower').innerHTML=TCOL.map((c,i)=>`<div class="ly" style="background:${c};width:${74-(i%3)*3}%;animation-delay:${i*0.42}s;translate:${[0,8,-6,4,-10,6,-4,10,0][i]}px 0"></div>`).join('');
+
+/* ============ video de portada: sonido opcional ============ */
+const hv=$('#heroVid');
+if(matchMedia('(min-width:900px)').matches)$('#tri').innerHTML=['v-burgers','hero','v-papas'].map(f=>`<video autoplay muted loop playsinline poster="m/${f}.jpg" src="m/${f}.mp4"></video>`).join('');
+$('#snd').addEventListener('click',()=>{hv.muted=!hv.muted;if(!hv.muted)hv.play().catch(()=>{});$('#sndx').style.display=hv.muted?'':'none';$('#snd').setAttribute('aria-label',hv.muted?'Activar sonido del video':'Silenciar video')});
+hv.addEventListener('playing',()=>document.querySelector('.hero .poster').style.opacity=0);
+
+/* ============ cabecera sólida al bajar + parallax suave ============ */
+const top=$('#top');let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{top.classList.toggle('solid',scrollY>60);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.banner img').forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){im.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-0.08}px)`}});
+  ticking=false})},{passive:true});
+
+/* ============ menú ============ */
+$('#tabs').innerHTML=MENU.map((c,i)=>`<a class="tab${i?'':' on'}" href="#c-${c.id}" data-tab="${c.id}">${esc(c.n)}</a>`).join('');
+$('#cats').innerHTML=MENU.map(c=>{
+  const head=c.img?`<div class="banner"><img src="${c.img}" alt="${esc(c.n)} de Fercho Doggs" loading="lazy"><div><h3>${esc(c.n)}</h3><p>${esc(c.base)}</p><span class="from">Desde ${money(Math.min(...c.items.map(from)))}</span></div></div>`
+                 :`<div class="plain"><h3>${esc(c.n)}</h3><p>${esc(c.base)}</p></div>`;
+  return `<section class="cat" id="c-${c.id}">${head}<div class="items">${c.items.map(i=>`<button class="item" data-item="${i.id}"><span class="tx"><b>${esc(i.n)}</b><small>${esc(i.d)}</small><span class="pr">${i.el&&i.el.l.some(o=>o.p!=null)?'<i>desde</i>':''}${money(from(i))}</span></span><span class="plus" aria-hidden="true">+</span></button>`).join('')}</div></section>`}).join('');
+const tabIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(2);document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.tab===id;t.classList.toggle('on',on);if(on)t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})})}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.cat').forEach(s=>tabIO.observe(s));
+
+/* ============ ficha del producto ============ */
+let cur=null;
+function openItem(id,ev){const i=ITEMS[id],c=i.cat;cur={id,op:i.el?0:null,quita:[],ex:[],q:1,from:ev};
+  $('#itemBody').innerHTML=`<button class="x" data-close aria-label="Cerrar">×</button><p class="base">${esc(c.n)}</p><h3>${esc(i.n)}</h3><p class="base">${esc(i.d)}. ${esc(c.base)}</p>
+  ${i.el?`<div class="grp"><span>${esc(i.el.t)}</span><div class="opts">${i.el.l.map((o,k)=>`<button class="opt" data-op="${k}" aria-pressed="${k===0}">${esc(o.n)}${o.p!=null?`<small>${money(o.p)}</small>`:''}</button>`).join('')}</div></div>`:''}
+  ${c.q.length?`<div class="grp"><span>¿Le quitamos algo?</span><div class="opts">${c.q.map(q=>`<button class="opt" data-q="${esc(q)}" aria-pressed="false">Sin ${esc(q.toLowerCase())}</button>`).join('')}</div></div>`:''}
+  ${c.ex?`<div class="grp"><span>¿Le agregamos algo?</span><div class="opts">${EXTRAS.map(e=>`<button class="opt" data-ex="${esc(e)}" aria-pressed="false">${esc(e)}<small>+${money(EXTRA)}</small></button>`).join('')}</div></div>`:''}
+  <div class="grp"><span>Nota (opcional)</span><input type="text" id="note" maxlength="80" placeholder="${c.id==='bebidas'?'Sabor: cola, naranja…':'Ej: salsas aparte'}"></div>
+  <div class="grp"><span>Cantidad</span><div class="qty"><button data-dq="-1" aria-label="Menos">−</button><b id="qn">1</b><button data-dq="1" aria-label="Más">+</button></div></div>
+  <button class="btn o add" id="addBtn"></button>`;
+  price();$('#itemDlg').showModal()}
+function unit(){const i=ITEMS[cur.id];return (i.el&&i.el.l[cur.op].p!=null?i.el.l[cur.op].p:i.p)+cur.ex.length*EXTRA}
+function price(){$('#addBtn').textContent='Agregar al pedido · '+money(unit()*cur.q);$('#qn').textContent=cur.q}
+$('#itemBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.close!=null)return $('#itemDlg').close();
+  if(b.dataset.op!=null){cur.op=+b.dataset.op;b.parentElement.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b))}
+  if(b.dataset.q!=null){const v=b.dataset.q,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);cur.quita=on?[...cur.quita,v]:cur.quita.filter(x=>x!==v)}
+  if(b.dataset.ex!=null){const v=b.dataset.ex,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);cur.ex=on?[...cur.ex,v]:cur.ex.filter(x=>x!==v)}
+  if(b.dataset.dq!=null){cur.q=Math.max(1,Math.min(20,cur.q+(+b.dataset.dq)))}
+  if(b.id==='addBtn'){add();return}
+  price()});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-item]');if(b)openItem(b.dataset.item,b)});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+
+/* ============ pedido ============ */
+let cart=store.get('fd4_cart',[]);
+function add(){const i=ITEMS[cur.id];const line={id:cur.id,op:cur.op,quita:cur.quita,ex:cur.ex,note:($('#note').value||'').trim().slice(0,80),q:cur.q,u:unit()};
+  cart.push(line);save();$('#itemDlg').close();toast(i.n+' al pedido');flyFrom(cur.from);try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
+function flyFrom(el){if(!el)return;const r=el.getBoundingClientRect(),t=$('#pill').classList.contains('show')?$('#pill').getBoundingClientRect():$('#cartTop').getBoundingClientRect();
+  const d=document.createElement('div');d.className='fly';d.style.left=(r.right-40)+'px';d.style.top=(r.top+r.height/2)+'px';document.body.append(d);
+  requestAnimationFrame(()=>{d.style.transform=`translate(${t.left+t.width/2-r.right+40}px,${t.top+t.height/2-r.top-r.height/2}px) scale(.5)`;d.style.opacity=.2});
+  setTimeout(()=>{d.remove();const c=$('#cartTop');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')},700)}
+const NM=l=>({perros:'Perro ',hamburguesas:'Hamburguesa ',club:'Club House '}[ITEMS[l.id].cat.id]||'')+ITEMS[l.id].n;
+const total=()=>cart.reduce((s,l)=>s+l.u*l.q,0),count=()=>cart.reduce((s,l)=>s+l.q,0);
+function save(){store.set('fd4_cart',cart);const n=count();$('#cartCount').textContent=n;$('#pillN').textContent=n;$('#pillT').textContent=money(total());$('#pill').classList.toggle('show',n>0);if($('#cartDlg').open)drawCart()}
+function desc(l){const i=ITEMS[l.id];const p=[];if(i.el)p.push(i.el.l[l.op].n);if(l.quita.length)p.push('sin '+l.quita.map(x=>x.toLowerCase()).join(', '));if(l.ex.length)p.push('extra '+l.ex.map(x=>x.toLowerCase()).join(', '));if(l.note)p.push(l.note);return p.join(' · ')}
+let form=store.get('fd4_form',{name:'',mode:'retiro',addr:'',pay:'Pago móvil'});
+function drawCart(){
+  if(!cart.length){$('#cartBody').innerHTML='<button class="x" data-close aria-label="Cerrar">×</button><h3>Tu pedido</h3><p class="empty">Todavía no has agregado nada. Mira el menú y toca lo que te provoque.</p><a class="btn o add" href="#menu" data-close>Ver el menú</a>';return}
+  $('#cartBody').innerHTML=`<button class="x" data-close aria-label="Cerrar">×</button><h3>Tu pedido</h3>
+  ${cart.map((l,k)=>`<div class="line"><div class="tx"><b>${esc(NM(l))}</b><small>${esc(desc(l))}</small><div class="mini"><button data-m="${k}" aria-label="Menos">−</button><span>${l.q}</span><button data-p="${k}" aria-label="Más">+</button></div></div><span class="pr">${money(l.u*l.q)}</span></div>`).join('')}
+  <div class="tot"><span>Total</span><span>${money(total())}</span></div><p class="base">Pagas en dólares o en bolívares a tasa BCV del día. Te confirmamos por WhatsApp.</p>
+  <div class="grp"><span>Tu nombre</span><input type="text" id="fName" maxlength="40" value="${esc(form.name)}" autocomplete="given-name"></div>
+  <div class="grp"><span>¿Cómo lo quieres?</span><div class="opts" id="fMode">${[['retiro','Lo busco en el parque'],['delivery','Delivery']].map(([v,t])=>`<button class="opt" data-mode="${v}" aria-pressed="${form.mode===v}">${t}</button>`).join('')}</div></div>
+  ${form.mode==='delivery'?`<div class="grp"><span>Dirección y referencia</span><textarea id="fAddr" rows="2" maxlength="160">${esc(form.addr)}</textarea></div>`:''}
+  <div class="grp"><span>Forma de pago</span><div class="opts" id="fPay">${['Pago móvil','Efectivo en dólares','Efectivo en bolívares','Zelle'].map(v=>`<button class="opt" data-pay="${v}" aria-pressed="${form.pay===v}">${v}</button>`).join('')}</div></div>
+  <a class="btn o add" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>`;
+  syncLink()}
+function msg(){const L=['*Pedido Fercho Doggs*','',...cart.map(l=>`• ${l.q} × ${NM(l)}${desc(l)?' ('+desc(l)+')':''} — ${money(l.u*l.q)}`),'',`*Total: ${money(total())}*`,'',`Nombre: ${form.name||'-'}`,form.mode==='delivery'?`Delivery a: ${form.addr||'-'}`:'Lo busco en el Parque Libertadores',`Pago: ${form.pay}`];return L.join('\n')}
+function syncLink(){const s=$('#send');if(s)s.href=waLink(msg())}
+$('#cartBody').addEventListener('input',e=>{if(e.target.id==='fName')form.name=e.target.value;if(e.target.id==='fAddr')form.addr=e.target.value;store.set('fd4_form',form);syncLink()});
+$('#cartBody').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+  if(b.dataset.close!=null){$('#cartDlg').close();return}
+  if(b.dataset.m!=null){const l=cart[+b.dataset.m];l.q--;if(l.q<=0)cart.splice(+b.dataset.m,1);save();return}
+  if(b.dataset.p!=null){cart[+b.dataset.p].q=Math.min(20,cart[+b.dataset.p].q+1);save();return}
+  if(b.dataset.mode){form.mode=b.dataset.mode;store.set('fd4_form',form);drawCart();return}
+  if(b.dataset.pay){form.pay=b.dataset.pay;store.set('fd4_form',form);drawCart();return}
+  if(b.id==='send'){if(!form.name.trim()){e.preventDefault();toast('Escribe tu nombre para el pedido');$('#fName').focus();return}
+    if(form.mode==='delivery'&&!form.addr.trim()){e.preventDefault();toast('Falta la dirección del delivery');$('#fAddr').focus();return}}});
+const openCart=()=>{drawCart();$('#cartDlg').showModal()};
+$('#pill').addEventListener('click',openCart);$('#cartTop').addEventListener('click',openCart);
+save();
+}
+</script>
+</body>
+</html>
