@@ -65,43 +65,51 @@ img,video{display:block;max-width:100%}
 
 <!-- ============ PORTADA CON VIDEO ============ -->
 <style>
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
-.tri{position:absolute;inset:0;z-index:-2;display:flex}.hero .tri video{position:static;flex:1;width:33.34%;height:100%;object-fit:cover;transform:none}.hero .tri video+video{border-left:2px solid var(--ink)}
-@media (max-width:899px){.tri{display:none}}@media (min-width:900px){#heroVid,.hero .poster{display:none}}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,8,18,.55) 0%,rgba(12,8,18,0) 22%,rgba(12,8,18,.1) 45%,rgba(12,8,18,.9) 78%,var(--ink) 100%)}
-.hero .wrap{width:100%;padding-bottom:calc(env(safe-area-inset-bottom) + 42px)}
-.kick{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.04em;background:var(--purple);padding:6px 12px;border-radius:8px;transform:rotate(-2deg);margin-bottom:14px}
-.hero h1{font-size:clamp(58px,15.5vw,160px);text-shadow:0 10px 40px rgba(0,0,0,.45)}
-.hero h1 em.s{display:block;font-size:.42em;line-height:1.1;margin-top:4px}
-.hero p{max-width:520px;color:var(--mute);font-size:17px;margin:16px 0 24px}
+.hero{position:relative;padding:calc(env(safe-area-inset-top) + 100px) 0 70px;overflow:hidden;isolation:isolate;background:radial-gradient(90% 70% at 85% 20%,rgba(110,43,217,.45),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(255,137,0,.18),transparent 60%),var(--ink)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.07;background-image:url(m/wordmark.webp);background-size:220px;background-repeat:space;transform:rotate(-8deg) scale(1.4)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center}
+.kick{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.04em;background:var(--purple);padding:7px 12px;border-radius:8px;transform:rotate(-2deg);margin-bottom:16px}
+.hero h1{font-size:clamp(58px,13vw,138px)}
+@media (min-width:821px){.hero h1{font-size:clamp(70px,8.6vw,138px)}}
+.hero h1 .o{color:var(--orange)}
+.hero p{max-width:520px;color:var(--mute);font-size:17px;margin:18px 0 24px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.float{position:absolute;z-index:1;pointer-events:none}
-.masc{right:max(2vw,8px);top:96px;width:clamp(120px,30vw,260px);animation:bob 4.5s ease-in-out infinite;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
+.today{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:10px 14px;border-radius:12px;background:var(--ink2);border:1px solid var(--line);font-size:14px}
+.today b{color:var(--orange)}
+.vcard{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:9/14;max-height:78svh;justify-self:center;width:100%;max-width:440px;border:2px solid rgba(255,137,0,.55);box-shadow:0 40px 90px -30px rgba(110,43,217,.9),0 0 0 8px rgba(255,244,223,.04);transform:rotate(1.6deg)}
+.vcard video{width:100%;height:100%;object-fit:cover}
+.vcard .tag{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px;letter-spacing:.06em;background:rgba(12,8,18,.65);padding:7px 11px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vcard .tag i{width:8px;height:8px;border-radius:50%;background:#FF3B3B;animation:beat 1.4s infinite}
+.sound{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(12,8,18,.6);display:grid;place-items:center}
+.masc{position:absolute;z-index:2;width:clamp(110px,14vw,170px);left:-8%;bottom:-6%;animation:bob 4.5s ease-in-out infinite;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55));pointer-events:none}
+.vwrap{position:relative;justify-self:center;width:100%;max-width:440px}
+.stamp{position:absolute;z-index:2;right:-4%;top:8%;font:900 16px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;padding:12px 16px;border-radius:14px;background:var(--orange);color:var(--ink);box-shadow:0 16px 40px rgba(0,0,0,.45);transform:rotate(7deg);animation:sway 6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
-.stamp{font:900 15px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;padding:12px 16px;border-radius:14px;background:var(--cream);color:var(--ink);box-shadow:0 16px 40px rgba(0,0,0,.45)}
-.st1{left:max(4vw,14px);top:132px;transform:rotate(-7deg);animation:sway 5s ease-in-out infinite}
-.st2{right:max(5vw,14px);top:calc(96px + clamp(120px,30vw,260px));background:var(--orange);transform:rotate(6deg);animation:sway 6s ease-in-out infinite reverse}
 @keyframes sway{50%{translate:0 -10px;rotate:3deg}}
-.sound{position:absolute;right:max(18px,4vw);bottom:calc(env(safe-area-inset-bottom) + 42px);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(12,8,18,.5);display:grid;place-items:center;z-index:2}
-@media (max-width:600px){.st2{display:none}.st1{display:none}.masc{width:118px;top:calc(env(safe-area-inset-top) + 86px);right:10px}.sound{bottom:auto;top:calc(env(safe-area-inset-top) + 86px);left:18px;right:auto}}
+@media (max-width:820px){.hgrid{grid-template-columns:1fr}.vwrap{max-width:360px}.masc{left:-4%}.stamp{right:-2%;top:auto;bottom:14%}}
 </style>
 <section class="hero" id="inicio">
-  <img class="poster" src="m/hero.jpg" alt="" aria-hidden="true">
-  <video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="m/hero.jpg"><source src="m/hero.mp4" type="video/mp4"></video>
-  <div class="tri" id="tri" aria-hidden="true"></div>
-  <img class="float masc" src="m/mascota.webp" alt="" aria-hidden="true">
-  <span class="float stamp st2">Vie y sáb hasta las 3 am</span>
-  <div class="wrap">
-    <span class="kick">La Victoria · Aragua</span>
-    <h1>El perro<br>del parque<em class="s">recién salido de la plancha</em></h1>
-    <p>Perros, hamburguesas, pepitos, shawarmas y papas. Arma tu pedido aquí y nos llega directo al WhatsApp.</p>
-    <div class="cta">
-      <a class="btn o" href="#menu">Ver el menú y pedir</a>
-      <a class="btn g" id="waHero" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Escríbenos</a>
+  <div class="wrap hgrid">
+    <div>
+      <span class="kick">Venezuela · La Victoria · Parque Libertadores</span>
+      <h1>Perros,<br><span class="o">burgers</span> y<br>pepitos</h1>
+      <p>Street food de La Victoria, recién salido de la plancha. Arma tu pedido aquí y nos llega directo al WhatsApp.</p>
+      <div class="cta">
+        <a class="btn o" href="#menu">Ordenar ahora</a>
+        <a class="btn g" href="https://www.google.com/maps/search/?api=1&query=Parque+Libertadores+La+Victoria+Aragua" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="today" id="today"></div>
+    </div>
+    <div class="vwrap">
+      <div class="vcard">
+        <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="m/hero.jpg"><source src="m/hero.mp4" type="video/mp4"></video>
+        <span class="tag"><i></i>EN VIVO DESDE EL CARRITO</span>
+        <button class="sound" id="snd" aria-label="Activar sonido del video"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="sndx" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+      </div>
+      <img class="masc" src="m/mascota.webp" alt="" aria-hidden="true">
+      <span class="stamp">Vie y sáb hasta las 3 am</span>
     </div>
   </div>
-  <button class="sound" id="snd" aria-label="Activar sonido del video"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="sndx" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 </section>
 
 <!-- ============ CINTA ============ -->
@@ -117,12 +125,47 @@ img,video{display:block;max-width:100%}
 <div class="tape" aria-hidden="true"><div id="tape1"></div></div>
 <div class="tape b" aria-hidden="true"><div id="tape2"></div></div>
 
-<!-- ============ VIDEOS DE LA PLANCHA ============ -->
+<!-- ============ MENÚ ============ -->
 <style>
-.live{padding:84px 0 40px}
+.menu{padding:56px 0 30px}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
 .head h2{font-size:clamp(44px,10vw,88px)}
-.head p{color:var(--mute);margin:10px 0 0;max-width:420px}
+.head p{color:var(--mute);margin:10px 0 0;max-width:520px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top) + 68px);z-index:30;background:rgba(12,8,18,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px solid rgba(255,137,0,.35)}
+.tabs .row{display:flex;gap:8px;overflow-x:auto;padding:12px max(18px,4vw);scrollbar-width:none;max-width:1240px;margin:0 auto}
+.tabs .row::-webkit-scrollbar{display:none}
+.tab{text-decoration:none;display:inline-flex;align-items:center;flex:0 0 auto;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--ink2);font:900 17px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.tab.on{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+.cat{padding-top:48px}
+.ch{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-bottom:14px;border-bottom:2px solid rgba(255,137,0,.35)}
+.ch h3{font-size:clamp(40px,9vw,72px)}
+.ch .n{font-weight:700;font-size:12px;letter-spacing:.08em;background:var(--purple);padding:6px 10px;border-radius:8px}
+.cat>p{color:var(--mute);margin:12px 0 0;max-width:640px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.card2{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--ink2);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card2:hover{transform:translateY(-4px);border-color:rgba(255,137,0,.55);box-shadow:0 24px 50px -24px rgba(255,137,0,.45)}
+.ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ink3)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card2:hover .ph img{transform:scale(1.06)}
+.badge{position:absolute;right:12px;top:12px;font:900 22px/1 "Big Shoulders Display",Impact,sans-serif;background:var(--orange);color:var(--ink);padding:8px 12px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.badge i{font:700 11px "Instrument Sans",sans-serif;font-style:normal;margin-right:4px}
+.cb{display:flex;flex-direction:column;flex:1;padding:16px 16px 16px}
+.cb b{font:900 26px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+.cb small{color:var(--mute);font-size:14px;line-height:1.45;margin:8px 0 14px;flex:1}
+.cb .pl{display:none;font:900 26px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--orange);margin:-4px 0 12px}
+.card2.np .cb .pl{display:block}
+.card2.np{background:linear-gradient(160deg,#24133A,var(--ink2) 60%)}
+.addb{min-height:48px;border-radius:999px;border:0;background:var(--orange);color:var(--ink);font:900 17px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:8px}
+.addb:active{transform:scale(.97)}
+</style>
+<section class="menu" id="menu" aria-labelledby="t-menu">
+  <div class="wrap"><div class="head"><div><h2 id="t-menu">El menú</h2><p>Toca «Agregar al pedido», ajústalo a tu gusto y envíalo por WhatsApp. Precios en dólares; también pagas en bolívares a tasa BCV del día.</p></div></div></div>
+  <nav class="tabs" aria-label="Categorías"><div class="row" id="tabs"></div></nav>
+  <div class="wrap" id="cats"></div>
+</section>
+<!-- ============ VIDEOS DE LA PLANCHA ============ -->
+<style>
+.live{padding:70px 0 30px}
 .arrows{display:flex;gap:8px}
 .arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--ink2)}
 .reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(18px,4vw) 20px;scrollbar-width:none}
@@ -140,42 +183,6 @@ img,video{display:block;max-width:100%}
     <div class="arrows"><button aria-label="Anterior" data-sc="-1">‹</button><button aria-label="Siguiente" data-sc="1">›</button></div>
   </div>
   <div class="reel" id="reel"></div>
-</section>
-
-<!-- ============ MENÚ ============ -->
-<style>
-.menu{padding:40px 0 30px}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top) + 68px);z-index:30;background:rgba(12,8,18,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.tabs .row{display:flex;gap:8px;overflow-x:auto;padding:12px max(18px,4vw);scrollbar-width:none}
-.tabs .row::-webkit-scrollbar{display:none}
-.tab{text-decoration:none;display:inline-flex;align-items:center;flex:none;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--ink2);font-weight:600;font-size:14px;white-space:nowrap}
-.tab.on{background:var(--orange);color:var(--ink);border-color:var(--orange)}
-.cat{padding-top:44px}
-.banner{position:relative;border-radius:28px;overflow:hidden;min-height:clamp(220px,46vw,380px);display:flex;align-items:flex-end;isolation:isolate;margin-bottom:8px}
-.banner img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;z-index:-2;will-change:transform}
-.banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,8,18,0) 20%,rgba(12,8,18,.7) 55%,rgba(12,8,18,.96))}
-.banner div{padding:22px}
-.banner h3,.plain h3{font-size:clamp(38px,10.5vw,96px)}
-.banner p,.plain p{margin:8px 0 0;color:var(--mute);max-width:560px}
-.plain{padding:6px 0 10px;border-top:2px solid var(--orange);margin-top:10px}
-.plain h3{margin-top:18px}
-.from{display:inline-block;margin-top:10px;font-weight:700;font-size:13px;background:var(--cream);color:var(--ink);padding:6px 10px;border-radius:8px}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin-top:14px}
-.item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 16px 16px 18px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,var(--ink2),#120B1C);transition:transform .2s,border-color .2s}
-.item:hover{border-color:rgba(255,137,0,.5);transform:translateY(-2px)}
-.item:active{transform:scale(.98)}
-.item .tx{flex:1}
-.item b{display:block;font-size:18px;line-height:1.2}
-.item small{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:3px}
-.item .pr{font:900 24px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--orange);white-space:nowrap;margin-top:8px;display:block}
-.item .pr i{font:500 12px "Instrument Sans",sans-serif;color:var(--mute);font-style:normal;margin-right:4px}
-.plus{flex:none;width:46px;height:46px;border-radius:50%;background:var(--orange);color:var(--ink);display:grid;place-items:center;font-size:26px;font-weight:700;box-shadow:0 10px 24px -8px rgba(255,137,0,.8)}
-.note{color:var(--mute);font-size:14px;margin:16px 0 0}
-</style>
-<section class="menu" id="menu" aria-labelledby="t-menu">
-  <div class="wrap"><div class="head"><div><h2 id="t-menu">El menú <em class="s">sin enredos</em></h2><p>Toca lo que te provoca, ajústalo a tu gusto y envía el pedido por WhatsApp. Precios en dólares; pagas también en bolívares a tasa BCV del día.</p></div></div></div>
-  <nav class="tabs" aria-label="Categorías"><div class="row" id="tabs"></div></nav>
-  <div class="wrap" id="cats"></div>
 </section>
 
 <!-- ============ JUEGO ============ -->
@@ -328,7 +335,7 @@ const from=i=>i.el&&i.el.l.some(o=>o.p!=null)?Math.min(...i.el.l.map(o=>o.p)):i.
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,1800)}
-$('#waHero').href=$('#waDock').href=waLink('¡Epa, Fercho Doggs! Quiero hacer un pedido.');
+$('#waDock').href=waLink('¡Epa, Fercho Doggs! Quiero hacer un pedido.');
 
 /* ============ horario (hora de Venezuela) ============ */
 const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
@@ -341,6 +348,7 @@ function status(){const {d,h}=vzNow();const prev=(d+6)%7;
   const el=$('#status');el.classList.toggle('on',open);
   if(open)el.lastElementChild.textContent='Abierto · hasta las '+until+' am';
   else{let k=d,i=0;while(i<8){if(OPEN[k]&&(i>0||h<OPEN[k][0]))break;k=(k+1)%7;i++}el.lastElementChild.textContent=(i===0?'Abre hoy':i===1?'Abre mañana':'Abre el '+DAYS[k].toLowerCase())+' 6 pm'}
+  $('#today').innerHTML=OPEN[d]?`Hoy: <b>6:00 pm – ${OPEN[d][1]-24}:00 am</b>`:`Hoy descansamos · <b>abrimos el miércoles 6 pm</b>`;
   $('#hrs').innerHTML=[3,4,5,6,0,1,2].map(k=>`<li class="${k===d?'today':''}"><span>${DAYS[k]}</span><span>${OPEN[k]?'6:00 pm – '+(OPEN[k][1]-24)+':00 am':'Descanso'}</span></li>`).join('');}
 status();setInterval(status,60000);
 
@@ -356,22 +364,20 @@ $('#tower').innerHTML=TCOL.map((c,i)=>`<div class="ly" style="background:${c};wi
 
 /* ============ video de portada: sonido opcional ============ */
 const hv=$('#heroVid');
-if(matchMedia('(min-width:900px)').matches)$('#tri').innerHTML=['v-burgers','hero','v-papas'].map(f=>`<video autoplay muted loop playsinline poster="m/${f}.jpg" src="m/${f}.mp4"></video>`).join('');
 $('#snd').addEventListener('click',()=>{hv.muted=!hv.muted;if(!hv.muted)hv.play().catch(()=>{});$('#sndx').style.display=hv.muted?'':'none';$('#snd').setAttribute('aria-label',hv.muted?'Activar sonido del video':'Silenciar video')});
-hv.addEventListener('playing',()=>document.querySelector('.hero .poster').style.opacity=0);
+
 
 /* ============ cabecera sólida al bajar + parallax suave ============ */
 const top=$('#top');let ticking=false;
-addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{top.classList.toggle('solid',scrollY>60);
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{top.classList.toggle('solid',scrollY>20);
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.banner img').forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){im.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-0.08}px)`}});
   ticking=false})},{passive:true});
 
 /* ============ menú ============ */
 $('#tabs').innerHTML=MENU.map((c,i)=>`<a class="tab${i?'':' on'}" href="#c-${c.id}" data-tab="${c.id}">${esc(c.n)}</a>`).join('');
-$('#cats').innerHTML=MENU.map(c=>{
-  const head=c.img?`<div class="banner"><img src="${c.img}" alt="${esc(c.n)} de Fercho Doggs" loading="lazy"><div><h3>${esc(c.n)}</h3><p>${esc(c.base)}</p><span class="from">Desde ${money(Math.min(...c.items.map(from)))}</span></div></div>`
-                 :`<div class="plain"><h3>${esc(c.n)}</h3><p>${esc(c.base)}</p></div>`;
-  return `<section class="cat" id="c-${c.id}">${head}<div class="items">${c.items.map(i=>`<button class="item" data-item="${i.id}"><span class="tx"><b>${esc(i.n)}</b><small>${esc(i.d)}</small><span class="pr">${i.el&&i.el.l.some(o=>o.p!=null)?'<i>desde</i>':''}${money(from(i))}</span></span><span class="plus" aria-hidden="true">+</span></button>`).join('')}</div></section>`}).join('');
+const PH=new Set(['llanerito','amarillito','perro-especial','puyao','h-sencilla','h-clasica','h-especial','h-2ble','h-chicken','h-chicken-esp','h-bacon','pepiperro','pepito-fercho','shaw-normal','shaw-mixto','papas']);
+$('#cats').innerHTML=MENU.map(c=>`<section class="cat" id="c-${c.id}"><div class="ch"><h3>${esc(c.n)}</h3><span class="n">${c.items.length} ${c.items.length===1?'OPCIÓN':'OPCIONES'}</span></div><p>${esc(c.base)}</p><div class="items">${c.items.map(i=>{const pr=(i.el&&i.el.l.some(o=>o.p!=null)?'<i>desde</i>':'')+money(from(i));
+  return `<article class="card2${PH.has(i.id)?'':' np'}">${PH.has(i.id)?`<div class="ph"><img src="f/${i.id}.webp" alt="${esc(i.n)} de Fercho Doggs" loading="lazy" width="800" height="600"><span class="badge">${pr}</span></div>`:''}<div class="cb"><b>${esc(i.n)}</b><small>${esc(i.d)}</small><span class="pl">${pr}</span><button class="addb" data-item="${i.id}">+ Agregar al pedido</button></div></article>`}).join('')}</div></section>`).join('');
 const tabIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(2);document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.tab===id;t.classList.toggle('on',on);if(on)t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})})}}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('.cat').forEach(s=>tabIO.observe(s));
 
