@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fercho Doggs · Street food en La Victoria · Pide por WhatsApp</title>
+<meta name="description" content="Perros calientes, hamburguesas, pepitos, shawarmas y papas hechos al momento en el Parque Libertadores, La Victoria. Arma tu pedido y envíalo por WhatsApp.">
+<meta name="theme-color" content="#0D0912">
+<link rel="canonical" href="https://ferchodoggs.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ferchodoggs.github.io/">
+<meta property="og:title" content="Fercho Doggs · Street food en La Victoria">
+<meta property="og:description" content="Perros, hamburguesas, pepitos y shawarmas en el Parque Libertadores. Pide por WhatsApp.">
+<meta property="og:image" content="https://ferchodoggs.github.io/assets/og-ferchodoggs.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{R}}favicon.png">
+<link rel="apple-touch-icon" href="{{R}}assets/apple-touch-icon.png">
+<link rel="preload" href="{{P}}fonts/display-black.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="{{P}}v/hero.jpg" as="image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FastFoodRestaurant","name":"Fercho Doggs","servesCuisine":["Hot dogs","Hamburguesas","Pepitos","Shawarmas"],"telephone":"+58 412-1482458","address":{"@type":"PostalAddress","streetAddress":"Parque Libertadores","addressLocality":"La Victoria","addressRegion":"Aragua","addressCountry":"VE"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Sunday"],"opens":"18:00","closes":"01:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"18:00","closes":"03:00"}],"url":"https://ferchodoggs.github.io/","sameAs":["https://www.instagram.com/fercho_doggs/"]}</script>
+<style>
+/* FERCHO DOGGS · Luxury street food.
+   Tema 1 «Noche en el parque»: negro morado, crema para leer, naranja para pedir.
+   Tema 2 «El carrito»: lo que se ve en el pendón: morado profundo, cuadros morado y crema, rayas naranja/lima. Va en bandas, promos y cierres.
+   Dos formatos: móvil (video a pantalla completa, menú en una columna, carrito abajo) y escritorio (portada partida, menú en dos columnas). */
+@font-face{font-family:FDD;src:url({{P}}fonts/display-black.woff) format("woff");font-weight:900;font-display:swap}
+@font-face{font-family:FDD;src:url({{P}}fonts/display-xbold.woff) format("woff");font-weight:800;font-display:swap}
+@font-face{font-family:FDI;src:url({{P}}fonts/inter-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:FDI;src:url({{P}}fonts/inter-600.woff) format("woff");font-weight:600;font-display:swap}
+:root{--bg:#0D0912;--s1:#150F1C;--s2:#201828;--pu:#3D0F62;--pu2:#5A1F92;--lime:#C7F43A;--line:rgba(244,237,225,.1);--ink:#F4EDE1;--mute:#A79FB0;--or:#FF8900;--r:18px;
+  --chk:repeating-conic-gradient(#F4EDE1 0 25%,#3D0F62 0 50%) 0 0/16px 16px;
+  --stripes:linear-gradient(118deg,transparent 0 46%,var(--or) 46% 58%,var(--lime) 58% 66%,#F4EDE1 66% 72%,transparent 72%);
+  color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:128px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 FDI,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{font-family:FDD,FDI,system-ui,sans-serif;font-weight:900;letter-spacing:-.03em;line-height:.98;margin:0;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}img,video{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(20px,5vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,transform .15s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn.o{background:var(--or);color:#160B00}.btn.o:hover{background:#FF9C2E}
+.btn.l{border-color:rgba(244,237,225,.3)}.btn.l:hover{background:rgba(244,237,225,.08);border-color:rgba(244,237,225,.5)}
+.kick{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 18px}
+.kick b{color:var(--or);font-weight:600}
+.kick::after{content:"";height:1px;width:48px;background:rgba(244,237,225,.25)}
+.ic{width:18px;height:18px;flex:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* cabecera */
+.top{position:fixed;inset:0 0 auto;z-index:40;padding-top:env(safe-area-inset-top);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(13,9,18,.84);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:70px}
+.top .logo img{height:42px;width:auto}
+.top nav{display:flex;gap:28px;margin-left:auto;font-size:14px;font-weight:600}
+.top nav a{text-decoration:none;color:#CFC7D6;transition:color .2s}.top nav a:hover{color:var(--ink)}
+.cartbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(244,237,225,.25);background:rgba(13,9,18,.35);font-size:14px;font-weight:600}
+.cartbtn b{min-width:22px;height:22px;border-radius:999px;background:var(--or);color:#160B00;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.cartbtn.bump b{animation:bump .4s}@keyframes bump{50%{transform:scale(1.35)}}
+@media (max-width:760px){.top nav{display:none}.cartbtn{margin-left:auto}}
+
+/* portada */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+.hero .media{position:absolute;inset:0;z-index:-2}
+.hero video,.hero .media img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,9,18,.55) 0,rgba(13,9,18,0) 20%,rgba(13,9,18,.1) 42%,rgba(13,9,18,.82) 66%,var(--bg) 97%)}
+.hero .wrap{width:100%;padding-bottom:calc(env(safe-area-inset-bottom) + 92px)}
+.hero h1{font-size:clamp(52px,13vw,128px);max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero .lead{color:#E2D9CF;font-size:18px;max-width:44ch;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.status{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(13,9,18,.55);border:1px solid rgba(244,237,225,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin-bottom:20px}
+.status i{width:8px;height:8px;border-radius:50%;background:#8D8597}
+.status.on i{background:#57D163;box-shadow:0 0 0 4px rgba(87,209,99,.2)}
+.facts3{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:14px;color:#CFC7D6}
+.facts3 span{display:flex;align-items:center;gap:8px}.facts3 span::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--lime)}
+.sound{position:absolute;right:max(20px,5vw);top:calc(env(safe-area-inset-top) + 86px);width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,237,225,.3);background:rgba(13,9,18,.45);display:grid;place-items:center;z-index:2}
+@media (min-width:960px){
+  .hero{min-height:0;align-items:center;padding:150px 0 90px}
+  .hero::after{display:none}
+  .hero::before{content:"";position:absolute;right:0;top:0;width:44%;height:100%;z-index:-3;background:var(--stripes);opacity:.75;-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent)}
+  .hero .media{inset:auto;right:max(24px,calc((100vw - 1200px)/2 + max(20px,5vw)));top:118px;bottom:70px;width:min(30vw,390px);border-radius:26px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(244,237,225,.1);z-index:0}
+  .hero .wrap{padding-bottom:0}.hero .wrap>*{max-width:56%}
+  .hero h1{font-size:clamp(60px,6.2vw,96px);max-width:12ch}
+  .sound{top:auto;bottom:88px;right:calc(max(24px,calc((100vw - 1200px)/2 + max(20px,5vw))) + 16px)}
+}
+
+/* cinta del carrito */
+.ribbon{position:relative;background:var(--pu);overflow:hidden;border-block:1px solid rgba(199,244,58,.18)}
+.ribbon::before,.ribbon::after{content:"";display:block;height:14px;background:var(--chk);opacity:.9}
+.ribbon .run{display:flex;gap:0;white-space:nowrap;width:max-content;animation:run 38s linear infinite;padding:16px 0}
+.ribbon .run span{font-family:FDD,sans-serif;font-weight:900;font-size:clamp(22px,3.2vw,34px);letter-spacing:-.01em;text-transform:uppercase;padding:0 22px;display:flex;align-items:center;gap:44px}
+.ribbon .run span::after{content:"";width:12px;height:12px;border-radius:3px;background:var(--or);transform:rotate(45deg)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* encabezados de sección */
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:32px}
+.sh h2{font-size:clamp(42px,6.4vw,76px)}
+.sh p{color:var(--mute);max-width:44ch;margin:0}
+
+/* promos */
+.promos{padding:96px 0 16px}
+.pband{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,var(--pu) 0%,#24083D 72%);box-shadow:0 0 0 1px rgba(199,244,58,.16)}
+.pband::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:var(--chk);opacity:.85}
+.pcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch}
+.pcard img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.pcard .tx{padding:40px 36px 56px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative}
+.pcard .tx::before{content:"";position:absolute;right:-30px;top:-30px;width:220px;height:160px;background:var(--stripes);opacity:.55;transform:rotate(0)}
+.ptag{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#160B00;background:var(--lime);padding:6px 12px;border-radius:999px;position:relative}
+.pcard h3{font-size:clamp(38px,5vw,64px);position:relative}
+.pcard h3 span{color:var(--or)}
+.pcard p{margin:0;color:#E8DDF4;max-width:36ch;position:relative}
+.pcard .fine{font-size:13px;color:#BFAFD3}
+.pnone{padding:32px;color:#E8DDF4}
+@media (max-width:680px){.pcard .tx::before{display:none}.pcard{grid-template-columns:1fr}.pcard img{min-height:0;aspect-ratio:4/3}.pcard .tx{padding:28px 24px 48px}}
+
+/* menú */
+.menu{padding:96px 0 48px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top) + 70px);z-index:30;background:rgba(13,9,18,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.tabs .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:1200px;margin:0 auto;padding:12px max(20px,5vw)}
+.tabs .row::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:600;color:#CFC7D6;padding:9px 16px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.tab.on{color:#160B00;background:var(--ink);border-color:var(--ink)}
+.cat{padding-top:60px}
+.cat header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.cat h3{font-size:clamp(30px,4.2vw,44px)}
+.cat .n{font-size:13px;color:var(--or);font-weight:600;letter-spacing:.1em}
+.cat .base{color:var(--mute);margin:10px 0 8px;max-width:72ch;font-size:15px}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:52px}
+.rowi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;transition:background .2s}
+.rowi .th{width:88px;height:88px;border-radius:14px;object-fit:cover;background:var(--s2)}
+.rowi.nt{grid-template-columns:minmax(0,1fr) auto}
+.rowi b{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.rowi small{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:4px}
+.rowi .pr{text-align:right;white-space:nowrap}
+.rowi .pr strong{display:block;font-family:FDD,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.rowi .pr span{display:inline-grid;place-items:center;width:36px;height:36px;margin-top:8px;border-radius:50%;border:1px solid rgba(244,237,225,.25);font-size:20px;line-height:1;transition:background .2s,color .2s,border-color .2s}
+.rowi:hover .pr span,.rowi:focus-visible .pr span{background:var(--or);border-color:var(--or);color:#160B00}
+.rowi .pr em{display:block;font-style:normal;font-size:11px;color:var(--mute)}
+@media (max-width:860px){.rows{grid-template-columns:1fr}.rowi .th{width:74px;height:74px}}
+
+/* videos */
+.plancha{padding:96px 0 40px}
+.clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.clip{position:relative;aspect-ratio:9/14;border-radius:var(--r);overflow:hidden;background:var(--s1);margin:0}
+.clip video,.clip img{width:100%;height:100%;object-fit:cover}
+.clip figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;font-size:14px;font-weight:600;background:linear-gradient(180deg,rgba(13,9,18,0),rgba(13,9,18,.8))}
+.clip.cta{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:22px;background:var(--pu);aspect-ratio:9/14}
+.clip.cta::before{content:"";position:absolute;inset:0 0 auto;height:16px;background:var(--chk);opacity:.85}
+.clip.cta::after{content:"";position:absolute;right:-40px;top:40px;width:240px;height:170px;background:var(--stripes);opacity:.6}
+.clip.cta h3{font-size:clamp(28px,3vw,38px);position:relative}.clip.cta p{margin:0;color:#E8DDF4;font-size:15px;position:relative}.clip.cta .btn{position:relative;align-self:flex-start}
+@media (max-width:860px){.clips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(max(20px,5vw)*-1);padding:0 max(20px,5vw) 6px;scrollbar-width:none}.clip{scroll-snap-align:start}.clips::-webkit-scrollbar{display:none}}
+
+/* fotos */
+.fotos{padding:80px 0 30px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gal figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:var(--s1);aspect-ratio:3/4}
+.gal figure.w{grid-column:span 2;aspect-ratio:auto}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,1,.3,1)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 12px;font-size:14px;font-weight:600;background:linear-gradient(180deg,rgba(13,9,18,0),rgba(13,9,18,.85))}
+@media (max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal figure.w{aspect-ratio:4/3}}
+
+/* juego */
+.game{padding:64px 0}
+.gbar{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:30px 34px;border-radius:22px;background:var(--s1);border:1px solid var(--line)}
+.gbar::after{content:"";position:absolute;right:-60px;top:0;bottom:0;width:260px;background:var(--stripes);opacity:.35;pointer-events:none}
+.gbar>*{position:relative;z-index:1}
+.gbar h3{font-size:clamp(26px,3.6vw,38px)}
+.gbar p{margin:6px 0 0;color:var(--mute)}
+
+/* visita */
+.visit{padding:40px 0 120px}
+.vph{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;margin:0 0 22px}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+.hrs{list-style:none;margin:0;padding:0}
+.hrs li{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.hrs li span:last-child{white-space:nowrap;color:var(--mute)}
+.hrs li.today{font-weight:600}.hrs li.today span:last-child{color:var(--or)}
+.vgrid p{color:var(--mute);margin:0 0 22px;max-width:44ch}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+footer{position:relative;border-top:1px solid var(--line);padding:30px 0 calc(env(safe-area-inset-bottom) + 112px);color:var(--mute);font-size:14px}
+footer::before{content:"";position:absolute;inset:-1px 0 auto;height:10px;background:var(--chk);opacity:.5}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+footer img{height:36px;width:auto}
+@media (max-width:760px){.vgrid{grid-template-columns:1fr;gap:36px}}
+
+/* carrito y fichas */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:0 max(16px,4vw) calc(env(safe-area-inset-bottom) + 16px);display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
+.dock>*{pointer-events:auto}
+.pill{display:flex;align-items:center;gap:14px;min-height:58px;padding:0 24px;border-radius:999px;border:0;background:var(--or);color:#160B00;font-weight:600;box-shadow:0 18px 40px -12px rgba(0,0,0,.85);transform:translateY(160%);transition:transform .45s cubic-bezier(.2,1,.3,1);visibility:hidden}
+.pill.show{transform:none;visibility:visible}
+.pill b{font-weight:600;font-family:FDD,sans-serif}
+.wa{margin-left:auto;width:58px;height:58px;border-radius:50%;background:#1F1C22;border:1px solid var(--line);color:#57D163;display:grid;place-items:center;box-shadow:0 18px 40px -12px rgba(0,0,0,.85)}
+.wa svg{width:26px;height:26px}
+dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:92svh;background:var(--s1);color:var(--ink);border-radius:26px 26px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(5,4,6,.74);backdrop-filter:blur(3px)}
+dialog[open]{animation:up .38s cubic-bezier(.2,1,.3,1)}
+@keyframes up{from{transform:translateY(48px);opacity:0}}
+@media (min-width:760px){dialog{margin:auto;max-width:560px;border-radius:26px}}
+.dl{padding:24px 24px calc(env(safe-area-inset-bottom) + 24px)}
+.dl .x{float:right;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--s2);font-size:20px;line-height:1}
+.dl h3{font-size:34px;margin:2px 0 10px;padding-right:52px}
+.dl .hero-ph{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin:6px 0 16px}
+.dl .base{color:var(--mute);font-size:15px;margin:0 0 4px}
+.grp{margin-top:22px}
+.grp>span{display:block;font-weight:600;font-size:14px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--s2);font-size:14px}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt small{opacity:.7;margin-left:6px}
+.qty{display:flex;align-items:center;gap:14px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--s2);font-size:20px}
+.qty b{font-size:20px;min-width:24px;text-align:center}
+textarea,input[type=text]{width:100%;font:16px FDI,sans-serif;color:var(--ink);background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--or)}
+.add{width:100%;margin-top:24px}
+.line{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .tx{flex:1}.line b{display:block;font-weight:600}.line small{color:var(--mute);display:block;font-size:13px}
+.line .pr{font-weight:600;white-space:nowrap}
+.mini{display:flex;align-items:center;gap:10px;margin-top:8px}
+.mini button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--s2)}
+.empty{color:var(--mute);padding:20px 0}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.8)}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--s2);margin:14px 0}
+.seg button{min-height:44px;border:0;border-radius:999px;background:none;font-weight:600;font-size:14px;color:var(--mute)}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px}
+.place{display:flex;gap:12px;align-items:center}.place b{display:block;font-weight:600}.place small{color:var(--mute)}
+.pin{width:36px;height:36px;border-radius:50%;background:var(--or);flex:none;position:relative}.pin::after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--s1)}
+.dl h4{font-size:19px;font-weight:800;margin:26px 0 8px;letter-spacing:-.02em}
+.lbl{display:block;font-size:13px;color:var(--mute);margin:6px 0}
+.hint{color:var(--mute);font-size:13px;margin:8px 0 0}.hint.c{text-align:center}
+.lt{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:none;background:var(--s2)}
+.pays{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay{text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--s2)}
+.pay b{display:block;font-weight:600;font-size:15px}.pay small{color:var(--mute);font-size:12px}
+.pay[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sum{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.sum div{display:flex;justify-content:space-between;padding:5px 0;color:var(--mute);font-size:15px}
+.sum .t{color:var(--ink);font-family:FDD,sans-serif;font-weight:900;font-size:23px;padding-top:10px}
+.stick{position:sticky;bottom:calc(env(safe-area-inset-bottom)*-1 - 24px);background:linear-gradient(180deg,rgba(21,15,28,0),var(--s1) 30%);padding:18px 0 4px;margin-top:6px}
+.stick .add{justify-content:space-between;margin-top:0;min-height:58px;padding:0 24px;font-size:16px}
+.ok{text-align:center;padding:20px 0 4px}.ok p{color:var(--mute)}
+.chk{width:74px;height:74px;margin:0 auto 16px;border-radius:50%;background:#57D163;color:#08200C;font-size:36px;font-weight:800;display:grid;place-items:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.ok ol{text-align:left;max-width:320px;margin:18px auto;padding-left:22px;color:var(--mute);line-height:2}.ok ol b{color:var(--ink)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Fercho Doggs, inicio"><img src="{{P}}m/wordmark.webp" alt="Fercho Doggs" width="168" height="100"></a>
+  <nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#promos">Promos</a><a href="#plancha">Videos</a><a href="#fotos">Fotos</a><a href="#visita">Horario</a></nav>
+  <button class="cartbtn" id="cartTop" aria-label="Ver mi pedido">Mi pedido <b id="cartCount">0</b></button>
+</div></header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="media"><video id="heroVid" muted loop playsinline preload="metadata" poster="{{P}}v/hero.jpg" aria-label="Hamburguesa de Fercho Doggs: le ponen la tapa y la aprietan en la plancha"><source src="{{P}}v/hero.mp4" type="video/mp4"></video></div>
+  <div class="wrap">
+    <span class="status" id="status"><i></i><span>Calculando horario…</span></span>
+    <h1>Street food de La Victoria, <em>hecho al momento.</em></h1>
+    <p class="lead">Perros calientes, hamburguesas, pepitos y shawarmas salidos de la plancha en el Parque Libertadores. Arma tu pedido aquí y llega listo a nuestro WhatsApp.</p>
+    <div class="cta"><a class="btn o" href="#menu">Ver el menú y pedir</a><a class="btn l" href="#plancha">Ver los videos</a></div>
+    <div class="facts3"><span>Mié a dom desde las 6 pm</span><span>Parque Libertadores</span><span>Delivery según zona</span></div>
+  </div>
+  <button class="sound" id="snd" aria-label="Activar sonido del video"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="sndx" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div class="run" id="run"></div></div>
+
+<section class="menu" id="menu" aria-labelledby="t-menu">
+  <div class="wrap"><p class="kick"><b>01</b>La carta</p><div class="sh"><h2 id="t-menu">Menú</h2><p>Toca un producto para ajustarlo a tu gusto. Precios en dólares; también pagas en bolívares a tasa BCV del día.</p></div></div>
+  <nav class="tabs" aria-label="Categorías del menú"><div class="row" id="tabs"></div></nav>
+  <div class="wrap" id="cats"></div>
+</section>
+
+<section class="promos" id="promos" aria-labelledby="t-pr"><div class="wrap">
+  <p class="kick"><b>02</b>Esta semana</p>
+  <div class="sh"><h2 id="t-pr">Promos</h2><p>Lo que está activo en el carrito. Confirmamos disponibilidad por WhatsApp.</p></div>
+  <div class="pband rv"><div id="promoGrid"></div></div>
+</div></section>
+
+<section class="plancha" id="plancha" aria-labelledby="t-pl"><div class="wrap">
+  <p class="kick"><b>03</b>Videos reales</p>
+  <div class="sh"><h2 id="t-pl">Desde la plancha</h2><p>Grabados en el carrito, en el parque. Así se arma lo que pides.</p></div>
+  <div class="clips" id="reel"></div>
+</div></section>
+
+<section class="fotos" id="fotos" aria-labelledby="t-fo"><div class="wrap">
+  <p class="kick"><b>04</b>Fotos reales</p>
+  <div class="sh"><h2 id="t-fo">Así sale</h2><p>Sin fotos de catálogo: esto es lo que servimos.</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="game"><div class="wrap"><div class="gbar rv">
+  <div><h3>¿Esperando tu pedido?</h3><p>Juega Fercho Stack: arma el perro más alto sin que se te caiga.</p></div>
+  <a class="btn l" href="{{R}}juego/">Jugar</a>
+</div></div></section>
+
+<section class="visit" id="visita" aria-labelledby="t-vi"><div class="wrap">
+  <p class="kick"><b>05</b>Dónde y cuándo</p>
+  <div class="sh"><h2 id="t-vi">Horario y ubicación</h2></div>
+  <div class="vgrid">
+    <ul class="hrs" id="hrs"></ul>
+    <div><img class="vph rv" src="{{P}}p/fd325.webp" alt="El carrito de Fercho Doggs de noche en el Parque Libertadores, con la carpa, el pendón y las mesas" loading="lazy" decoding="async" width="1400" height="1050"><p>Estamos en el Parque Libertadores, La Victoria, Aragua. Si pides delivery, te confirmamos el costo según tu zona por WhatsApp.</p>
+      <div class="links"><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=Parque+Libertadores+La+Victoria+Aragua" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="btn l" href="https://www.instagram.com/fercho_doggs/" target="_blank" rel="noopener">Instagram</a></div></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><img src="{{P}}m/wordmark.webp" alt="Fercho Doggs" width="114" height="68" loading="lazy"><span>© Fercho Doggs · Parque Libertadores, La Victoria · WhatsApp 0412-148 2458</span></div></footer>
+
+<div class="dock">
+  <button class="pill" id="pill"><span>Ver mi pedido</span><b id="pillT">$0</b><span id="pillN" hidden>0</span></button>
+  <a class="wa" id="waDock" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+</div>
+<dialog id="itemDlg" aria-label="Producto"><div class="dl" id="itemBody"></div></dialog>
+<dialog id="cartDlg" aria-label="Tu pedido"><div class="dl" id="cartBody"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
