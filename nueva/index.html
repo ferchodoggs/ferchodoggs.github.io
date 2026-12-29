@@ -105,7 +105,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-hig
 .promos{padding:96px 0 16px}
 .pband{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,var(--pu) 0%,#24083D 72%);box-shadow:0 0 0 1px rgba(199,244,58,.16)}
 .pband::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:var(--chk);opacity:.85}
-.pcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch}
+.pcard+.pcard{border-top:1px solid rgba(244,237,225,.12)}.pcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch}
 .pcard img{width:100%;height:100%;min-height:340px;object-fit:cover}
 .pcard .tx{padding:40px 36px 56px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative}
 .pcard .tx::before{content:"";position:absolute;right:-30px;top:-30px;width:220px;height:160px;background:var(--stripes);opacity:.55;transform:rotate(0)}
@@ -331,11 +331,15 @@ const QUITA={perros:['Cebolla','Papas','Ensalada','Salsas'],pan:['Cebolla','Papa
 const EXTRAS=['Queso amarillo','Tocineta','Huevo'];
 const P='../assets/p/', A='';
 const PROMOS=[ /* activa:false para ocultar una promo */
- {id:'promo-3perros',activa:true,tag:'Promo',t:'3 perros',k:'por $5',d:'Tres perros calientes con todo. Ideal para compartir.',fine:'Por tiempo limitado. Confirmamos disponibilidad al pedir.'}
+ {id:'promo-miercoles',activa:false,tag:'Solo miércoles',t:'Miércoles de locura:',k:'2 Llaneritos por $4',d:'Dos Llaneritos con todo para arrancar la semana.',fine:'Válido los miércoles. Confirmamos disponibilidad al pedir.'},
+ {id:'promo-jueves',activa:false,tag:'Solo jueves',t:'Jueves en manada:',k:'4 Llaneritos + refresco 1 L por $11',d:'Para la manada: cuatro Llaneritos y un refresco de litro.',fine:'Válido los jueves. Confirmamos disponibilidad al pedir.'},
+ {id:'promo-combo',activa:false,tag:'Viernes y sábado',t:'Combo Clásica',k:'por $9,50',d:'Hamburguesa Clásica, papas de 100 gr y refresco de 400 ml.',fine:'Válido viernes y sábado. Confirmamos disponibilidad al pedir.'}
 ];
 const MENU=[
  {id:'promos',n:'Promos',base:'Por tiempo limitado. Confirmamos disponibilidad por WhatsApp.',q:QUITA.perros,ex:false,items:[
-  {id:'promo-3perros',n:'3 perros por $5',d:'Promo: tres perros calientes con todo',p:5}]},
+  {id:'promo-miercoles',n:'2 Llaneritos por $4',d:'Solo los miércoles',p:4},
+  {id:'promo-jueves',n:'4 Llaneritos + refresco 1 L',d:'Solo los jueves',p:11},
+  {id:'promo-combo',n:'Combo Clásica',d:'Clásica, papas 100 gr y refresco 400 ml · viernes y sábado',p:9.5}]},
  {id:'perros',n:'Perros calientes',img:P+'cat-perros-2.webp',base:'Todos llevan pan, salchicha tipo Wiener, ensalada, cebolla, papitas y salsas.',q:QUITA.perros,ex:true,items:[
   {id:'llanerito',n:'Llanerito',d:'Queso blanco',p:2.5},{id:'amarillito',n:'Amarillito',d:'Queso amarillo',p:3.5},
   {id:'perro-especial',n:'Especial',d:'Queso amarillo, tocineta y pepinillo',p:4.5},{id:'puyao',n:'Puyao',d:'Queso amarillo, tocineta, pepinillo y huevos',p:5.5}]},
@@ -369,6 +373,7 @@ const CLIPS=[['armado','Hamburguesa, capa por capa'],['queso','Perros con queso,
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+(Math.round(n*100)%100?n.toFixed(2).replace('.',','):String(Math.round(n)));
+{const on=new Set(PROMOS.filter(p=>p.activa).map(p=>p.id));const pc=MENU.find(c=>c.id==='promos');pc.items=pc.items.filter(i=>on.has(i.id));if(!pc.items.length)MENU.splice(MENU.indexOf(pc),1)}
 const ITEMS={};MENU.forEach(c=>c.items.forEach(i=>ITEMS[i.id]={...i,cat:c}));
 const from=i=>i.el&&i.el.l.some(o=>o.p!=null)?Math.min(...i.el.l.map(o=>o.p)):i.p;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -412,14 +417,14 @@ addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFr
 
 /* ============ promos y galería ============ */
 const act=PROMOS.filter(p=>p.activa&&ITEMS[p.id]);
-$('#promoGrid').innerHTML=act.length?act.map(p=>`<article class="pcard"><img src="${A}g/${p.id}.webp" alt="${esc(p.t+' '+p.k)}" loading="lazy" decoding="async" width="900" height="1125"><div class="tx"><span class="ptag">${esc(p.tag)}</span><h3>${esc(p.t)} <span>${esc(p.k)}</span></h3><p>${esc(p.d)}</p><div><button class="btn o" data-item="${p.id}">Pedir la promo</button></div><p class="fine">${esc(p.fine)}</p></div></article>`).join(''):'<p class="pnone">Esta semana no hay promos activas. Síguenos en Instagram para enterarte primero.</p>';
+$('#promoGrid').innerHTML=act.length?act.map(p=>`<article class="pcard"><img src="${A}g/${p.id}.webp" alt="${esc(p.t+' '+p.k)}" loading="lazy" decoding="async" width="900" height="1125"><div class="tx"><span class="ptag">${esc(p.tag)}</span><h3>${esc(p.t)} <span>${esc(p.k)}</span></h3><p>${esc(p.d)}</p><div><button class="btn o" data-item="${p.id}">Pedir la promo</button></div><p class="fine">${esc(p.fine)}</p></div></article>`).join(''):'';if(!act.length){$('#promos').hidden=true;document.querySelectorAll('a[href="#promos"]').forEach(a=>a.hidden=true)}
 $('#promoGrid').addEventListener('click',e=>{const b=e.target.closest('[data-item]');if(b)openItem(b.dataset.item,b)});
-const GAL=[['fd002','El carrito de noche en el Parque Libertadores','w',1400,1050],['fd372','La Clásica'],['fd383','Doble carne'],['fd336','Directo a tus manos'],['fd324','Perro con queso'],['fd028','Con papas y salsa'],['fd068','Krispy'],['fd289','Pepito cargado',0,900,1089],['fd066','Papas con carne y queso'],['fd035','Con Malta y papas'],['fd331','Frente al carrito']];
-$('#gal').innerHTML=GAL.map(([f,c,w,W,H])=>`<figure class="${w||''} rv"><img src="${A}p/${f}.webp" alt="${esc(c)}" loading="lazy" decoding="async" width="${W||900}" height="${H||1200}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+const GAL=[['fd002','El carrito de noche en el Parque Libertadores','w',1400,1050],['fd372','La Clásica'],['fd383','Doble carne'],['fd336','Directo a tus manos'],['fd324','Perro con queso'],['g-perro','Perrito en la mano',0,720,960,'g'],['fd028','Con papas y salsa'],['fd068','Krispy'],['fd289','Pepito cargado',0,900,1089],['fd066','Papas con carne y queso'],['fd035','Con Malta y papas'],['fd331','Frente al carrito'],['g-tapa','Recién armada',0,720,960,'g'],['fd327','Perro con todo'],['g-envase','Para llevar',0,720,960,'g']];
+$('#gal').innerHTML=GAL.map(([f,c,w,W,H,dir])=>`<figure class="${w||''} rv"><img src="${A}${dir||'p'}/${f}.webp" alt="${esc(c)}" loading="lazy" decoding="async" width="${W||900}" height="${H||1200}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 
 /* ============ menú ============ */
 $('#tabs').innerHTML=MENU.map((c,i)=>`<a class="tab${i?'':' on'}" href="#c-${c.id}" data-tab="${c.id}">${esc(c.n)}</a>`).join('');
-const PH=new Set(['promo-3perros','amarillito','club-especial','llanerito','perro-especial','h-sencilla','h-clasica','h-especial','h-2ble','h-chicken','h-bacon','pepito-fercho','shaw-normal','papas']);
+const PH=new Set(['promo-miercoles','promo-jueves','promo-combo','h-mixta','h-burriao','shaw-mixto','amarillito','club-especial','llanerito','perro-especial','h-sencilla','h-clasica','h-especial','h-2ble','h-chicken','h-bacon','pepito-fercho','shaw-normal','papas']);
 $('#cats').innerHTML=MENU.map(c=>`<section class="cat" id="c-${c.id}"><header><h3>${esc(c.n)}</h3><span class="n">${c.items.length} ${c.items.length>1?'opciones':'opción'}</span></header><p class="base">${esc(c.base)}</p><div class="rows">${c.items.map(i=>{const has=PH.has(i.id),pre=i.el&&i.el.l.some(o=>o.p!=null);
   return `<button class="rowi${has?'':' nt'}" data-item="${i.id}">${has?`<img class="th" src="${A}f/${i.id}.webp" alt="" loading="lazy" decoding="async" width="88" height="88">`:''}<span><b>${esc(i.n)}</b><small>${esc(i.d)}</small></span><span class="pr">${pre?'<em>desde</em>':''}<strong>${money(from(i))}</strong><span aria-hidden="true">+</span></span></button>`}).join('')}</div></section>`).join('');
 const tabIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(2);document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.tab===id;t.classList.toggle('on',on);if(on){const r=t.parentElement;r.scrollTo({left:t.offsetLeft-r.clientWidth/2+t.clientWidth/2,behavior:'smooth'})}})}}),{rootMargin:'-45% 0px -50% 0px'});
