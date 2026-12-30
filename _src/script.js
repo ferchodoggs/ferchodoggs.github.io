@@ -71,10 +71,15 @@ function status(){const {d,h}=vzNow();const prev=(d+6)%7;
 status();setInterval(status,60000);
 
 /* ============ cintas, videos y torre ============ */
-$('#reel').innerHTML=CLIPS.map(([f,l])=>`<figure class="clip"><video muted loop playsinline preload="none" poster="${A}v/${f}.jpg" data-src="${A}v/${f}.mp4" aria-label="${esc(l)}"></video><figcaption>${esc(l)}</figcaption></figure>`).join('')+`<div class="clip cta"><h3>¿Se te antojó?</h3><p>Pídelo ahora y te lo tenemos listo.</p><a class="btn o" href="#menu">Pedir</a></div>`;
+$('#reel').innerHTML=CLIPS.map(([f,l])=>`<figure class="clip"><video autoplay muted loop playsinline webkit-playsinline preload="none" poster="${A}v/${f}.jpg" data-src="${A}v/${f}.mp4" aria-label="${esc(l)}"></video><figcaption>${esc(l)}</figcaption></figure>`).join('')+`<div class="clip cta"><h3>¿Se te antojó?</h3><p>Pídelo ahora y te lo tenemos listo.</p><a class="btn o" href="#menu">Pedir</a></div>`;
 $('#run').innerHTML=Array(2).fill(['Perros calientes','Hamburguesas','Pepitos','Shawarmas','Papas','Club House'].map(t=>`<span>${t}</span>`).join('')).join('');
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;if(!RM)v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+/* videos: siempre en movimiento, sin botón (silenciados, en bucle) */
+const playV=v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src){v.src=v.dataset.src;v.load()}playV(v)}else v.pause()}),{threshold:.2,rootMargin:'200px 0px'});
+const kick=()=>document.querySelectorAll('video').forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&v.paused&&(v.src||v.currentSrc))playV(v)});
+['touchstart','scroll','click'].forEach(ev=>addEventListener(ev,kick,{passive:true}));
+addEventListener('load',()=>{const h=$('#heroVid');if(h)playV(h)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
 document.querySelectorAll('.clip video,#heroVid').forEach(v=>io.observe(v));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>v.pause())});
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
