@@ -6,13 +6,18 @@ const QUITA={perros:['Cebolla','Papas','Ensalada','Salsas'],pan:['Cebolla','Papa
 const EXTRAS=['Queso amarillo','Tocineta','Huevo'];
 const P='{{R}}assets/p/', A='{{P}}';
 const PROMOS=[ /* activa:false para ocultar una promo */
- {id:'flash-cheese',activa:true,cls:'',tag:'Nuevo',t:'FLASH',k:'CHEESE',price:'5,60$',unit:'',hook:'Nuestra cheeseburger clásica.',ing:['Pan brioche','Carne','Queso','Ketchup','Mostaza','Cebolla','Pepinillos'],save:'',img:'flash-card',btn:'Pedir Flash Cheese'},
- {id:'duo-flash',activa:true,cls:'duo',tag:'Promo',t:'PROMO DÚO',k:'FLASH',price:'8,90$',unit:'2 por',hook:'2 Flash Cheese. Para compartir o para ti solito.',ing:[],save:'Ahorras 2,30$ frente a pedirlas por separado',img:'duo-card',btn:'Pedir el Dúo Flash'}
+ {id:'duo-flash',activa:true,tag:'Promo nueva',t:'Promo Dúo Flash:',k:'2 por 8,90$',d:'Dos Flash Cheese con pan brioche, carne, queso, ketchup, mostaza, cebolla y pepinillos. Para compartir o para ti solito.',fine:'Precio a BCV · Ahorras 2,30$ frente a pedirlas por separado. Confirmamos disponibilidad al pedir.'}
 ];
 const MENU=[
- {id:'promos',n:'Línea Flash',base:'Pan brioche, carne, queso, ketchup, mostaza, cebolla y pepinillos. Precio a BCV.',q:['Cebolla','Pepinillos','Mostaza','Ketchup'],ex:false,items:[
-  {id:'flash-cheese',n:'Flash Cheese',d:'Cheeseburger clásica · precio a BCV',p:5.6},
+ {id:'promos',n:'Promos',base:'Precio a BCV. Confirmamos disponibilidad por WhatsApp.',q:['Cebolla','Pepinillos','Mostaza','Ketchup'],ex:false,items:[
   {id:'duo-flash',n:'Promo Dúo Flash',d:'2 Flash Cheese · para compartir o para ti solito',p:8.9}]},
+ {id:'perros',n:'Perros calientes',img:P+'cat-perros-2.webp',base:'Todos llevan pan, salchicha tipo Wiener, ensalada, cebolla, papitas y salsas.',q:QUITA.perros,ex:true,items:[
+  {id:'llanerito',n:'Llanerito',d:'Queso blanco',p:2.5},{id:'amarillito',n:'Amarillito',d:'Queso amarillo',p:3.5},
+  {id:'perro-especial',n:'Especial',d:'Queso amarillo, tocineta y pepinillo',p:4.5},{id:'puyao',n:'Puyao',d:'Queso amarillo, tocineta, pepinillo y huevos',p:5.5}]},
+ {id:'flash',n:'Línea Flash',base:'Cheeseburgers con pan brioche, ketchup, mostaza, cebolla y pepinillos. Precio a BCV.',q:['Cebolla','Pepinillos','Mostaza','Ketchup'],ex:true,items:[
+  {id:'flash-cheese',n:'Flash Cheese',d:'1 carne + 1 queso',p:5.6},
+  {id:'flash-doble',n:'Flash Doble Cheese',d:'2 carnes + 2 quesos',p:7.9},
+  {id:'flash-triple',n:'Flash Triple Cheese',d:'3 carnes + 3 quesos',p:9.9}]},
  {id:'hamburguesas',n:'Hamburguesas',img:P+'g5.webp',base:'Todas llevan pan brioche, proteína, lechuga, tomate, cebolla morada, pepinillo, papitas y salsas.',q:QUITA.burger,ex:true,items:[
   {id:'h-sencilla',n:'Sencilla',d:'Carne',p:6},{id:'h-clasica',n:'Clásica',d:'Carne, queso amarillo y tocineta',p:7},
   {id:'h-especial',n:'Especial',d:'Carne o pollo, doble tocineta, doble huevo y queso amarillo',p:9,el:{t:'¿Carne o pollo?',l:[{n:'Carne'},{n:'Pollo'}]}},
@@ -21,26 +26,23 @@ const MENU=[
   {id:'h-bacon',n:'Bacon Cheese',d:'Doble carne, doble queso amarillo, doble tocineta y pepinillo',p:12},
   {id:'h-mixta',n:'Mixta',d:'Carne y pollo, queso amarillo y tocineta',p:11},
   {id:'h-burriao',n:'Fercho Burriao',d:'Carne, pollo, chuleta ahumada, huevo, queso amarillo y tocineta',p:14}]},
- {id:'perros',n:'Perros calientes',img:P+'cat-perros-2.webp',base:'Todos llevan pan, salchicha tipo Wiener, ensalada, cebolla, papitas y salsas.',q:QUITA.perros,ex:true,items:[
-  {id:'llanerito',n:'Llanerito',d:'Queso blanco',p:2.5},{id:'amarillito',n:'Amarillito',d:'Queso amarillo',p:3.5},
-  {id:'perro-especial',n:'Especial',d:'Queso amarillo, tocineta y pepinillo',p:4.5},{id:'puyao',n:'Puyao',d:'Queso amarillo, tocineta, pepinillo y huevos',p:5.5}]},
  {id:'pepitos',n:'Pepitos',img:P+'g2.webp',base:'Todos llevan pan campesino, lechuga, tomate, cebolla, proteína, papitas, queso amarillo, tocineta y salsas.',q:QUITA.pan,ex:true,items:[
   {id:'pepiperro',n:'Pepiperro',d:'Pan de perro con carne, pollo o mixto',p:6.5,el:{t:'¿Qué proteína?',l:[{n:'Carne'},{n:'Pollo'},{n:'Mixto'}]}},
   {id:'medio-pepito',n:'½ Pepito',d:'Pollo, carne o mixto',el:{t:'¿Qué proteína?',l:[{n:'Pollo',p:10},{n:'Carne',p:11},{n:'Mixto',p:12}]}},
   {id:'pepito-fercho',n:'Pepito Fercho',d:'El pepito completo. Pollo, carne o mixto',el:{t:'¿Qué proteína?',l:[{n:'Pollo',p:20},{n:'Carne',p:22},{n:'Mixto',p:24}]}}]},
  {id:'shawarmas',n:'Shawarmas',img:P+'g4.webp',base:'Todos llevan pan árabe, lechuga, tomate, cebolla, proteína, papitas, queso amarillo, tocineta y salsas.',q:QUITA.pan,ex:true,items:[
   {id:'shaw-normal',n:'Shaw Normal',d:'Pollo o carne',el:{t:'¿Qué proteína?',l:[{n:'Pollo',p:10},{n:'Carne',p:11}]}},{id:'shaw-mixto',n:'Shaw Mixto',d:'Carne y pollo',p:12}]},
+ {id:'club',n:'Club House',base:'4 piezas con papas fritas y 3 salsas básicas.',q:QUITA.club,ex:true,items:[
+  {id:'club-sencillo',n:'Sencillo',d:'Pan de sándwich, jamón, queso amarillo, huevo, tomate y lechuga',p:10},
+  {id:'club-especial',n:'Especial',d:'Tocineta, jamón, queso amarillo, huevo, tomate, lechuga y maíz, coronado con carne y pollo',p:15}]},
  {id:'papas',n:'Papas y salchipapas',img:P+'cat-papas.webp',base:'Bien crujientes, con salsas.',q:QUITA.papas,ex:false,items:[
   {id:'papas',n:'Papas fritas',d:'Con salsas, queso amarillo y topping de tocineta',el:{t:'¿Qué tamaño?',l:[{n:'100 gr',p:2.5},{n:'300 gr',p:5.5},{n:'500 gr',p:9.5}]}},
   {id:'salchi-peq',n:'Salchipapa Pequeña',d:'300 gr de papas, salchichas y salsas',p:7.5},
   {id:'salchi-gde',n:'Salchipapa Grande',d:'500 gr de papas, salchichas, proteína, queso amarillo, salsas y tocineta',p:13,el:{t:'¿Qué proteína?',l:[{n:'Carne'},{n:'Pollo'},{n:'Mixto'}]}}]},
- {id:'club',n:'Club House',base:'4 piezas con papas fritas y 3 salsas básicas.',q:QUITA.club,ex:true,items:[
-  {id:'club-sencillo',n:'Sencillo',d:'Pan de sándwich, jamón, queso amarillo, huevo, tomate y lechuga',p:10},
-  {id:'club-especial',n:'Especial',d:'Tocineta, jamón, queso amarillo, huevo, tomate, lechuga y maíz, coronado con carne y pollo',p:15}]},
  {id:'bebidas',n:'Bebidas',base:'Bien frías. Dinos el sabor en la nota.',q:[],ex:false,items:[
   {id:'ref-1l',n:'Refresco 1 L',d:'Para compartir',p:2.5},{id:'ref-400',n:'Refresco 400 ml',d:'Personal',p:1}]}
 ];
-const CLIPS=[['apreton','Espera el apretón'],['armado','Hamburguesa, capa por capa'],['queso','Perros con queso, uno tras otro'],['pepito','Pepito con queso y tocineta'],['pepito2','Pepito bien cargado'],['shawarma','Shawarma bien cargado'],['papas','Papas recién salidas']];
+const CLIPS=[['armado','Hamburguesa, capa por capa'],['queso','Perros con queso, uno tras otro'],['papas','Papas recién salidas'],['shawarma','Shawarma bien cargado'],['pepito','Pepito de 30 cm, con queso y tocineta'],['aguacate','Perro con aguacate y tocineta'],['pepito2','Pepito bien cargado']];
 
 /* ============ utilidades ============ */
 const $=s=>document.querySelector(s);
@@ -73,12 +75,14 @@ $('#reel').innerHTML=CLIPS.map(([f,l])=>`<figure class="clip"><video muted loop 
 $('#run').innerHTML=Array(2).fill(['Perros calientes','Hamburguesas','Pepitos','Shawarmas','Papas','Club House'].map(t=>`<span>${t}</span>`).join('')).join('');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;if(!RM)v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
-document.querySelectorAll('.clip video').forEach(v=>io.observe(v));
+document.querySelectorAll('.clip video,#heroVid').forEach(v=>io.observe(v));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>v.pause())});
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>rio.observe(el)),0);
 
 /* ============ video de portada: sonido opcional ============ */
+const hv=$('#heroVid');
+$('#snd').addEventListener('click',()=>{hv.muted=!hv.muted;if(!hv.muted)hv.play().catch(()=>{});$('#sndx').style.display=hv.muted?'':'none';$('#snd').setAttribute('aria-label',hv.muted?'Activar sonido del video':'Silenciar video')});
 
 
 /* ============ cabecera sólida al bajar ============ */
@@ -88,14 +92,14 @@ addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFr
 
 /* ============ promos y galería ============ */
 const act=PROMOS.filter(p=>p.activa&&ITEMS[p.id]);
-$('#promoGrid').innerHTML=act.map(p=>`<article class="pc ${p.cls} rv"><div class="ph"><img src="${A}p/${p.img}.webp" alt="${esc(p.t+' '+p.k)}" loading="lazy" decoding="async" width="941" height="560"><span class="tag">${esc(p.tag)}</span><span class="price"><span>${p.unit?`<i>${p.unit}</i>`:''}<b>${p.price}</b><small>a BCV</small></span></span></div><div class="tx"><h3>${esc(p.t)} <span>${esc(p.k)}</span></h3><p class="hook">${esc(p.hook)}</p>${p.ing.length?`<ul class="ing">${p.ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${p.save?`<p class="save">${esc(p.save)}</p>`:''}<button class="btn o" data-item="${p.id}">${esc(p.btn)}</button></div></article>`).join('');if(!act.length){$('#promos').hidden=true;document.querySelectorAll('a[href="#promos"]').forEach(a=>a.hidden=true)}
+$('#promoGrid').innerHTML=act.length?act.map(p=>`<article class="pcard"><img src="${A}g/${p.id}.webp" alt="${esc(p.t+' '+p.k)}" loading="lazy" decoding="async" width="900" height="1125"><div class="tx"><span class="ptag">${esc(p.tag)}</span><h3>${esc(p.t)} <span>${esc(p.k)}</span></h3><p>${esc(p.d)}</p><div><button class="btn o" data-item="${p.id}">Pedir la promo</button></div><p class="fine">${esc(p.fine)}</p></div></article>`).join(''):'';if(!act.length){$('#promos').hidden=true;document.querySelectorAll('a[href="#promos"]').forEach(a=>a.hidden=true)}
 $('#promoGrid').addEventListener('click',e=>{const b=e.target.closest('[data-item]');if(b)openItem(b.dataset.item,b)});
-const GAL=[['fd372','La Clásica'],['pepito-queso','Pepito con queso y tocineta'],['fd383','Doble carne'],['perros-fila','Perros con queso, en fila'],['fd336','Directo a tus manos'],['fd324','Perro con queso'],['g-perro','Perrito en la mano',0,720,960,'g'],['fd068','Krispy'],['fd289','Pepito cargado',0,900,1089],['papas-tocineta','Papas con carne, queso y tocineta'],['fd035','Con Malta y papas'],['fd028','Con papas y salsa'],['fd331','Frente al carrito'],['g-tapa','Recién armada',0,720,960,'g'],['fd327','Perro con todo'],['g-envase','Para llevar',0,720,960,'g']];
+const GAL=[['fd002','El carrito de noche en el Parque Libertadores','w',1400,1050],['fd372','La Clásica'],['fd383','Doble carne'],['fd336','Directo a tus manos'],['fd324','Perro con queso'],['g-perro','Perrito en la mano',0,720,960,'g'],['fd028','Con papas y salsa'],['fd068','Krispy'],['fd289','Pepito cargado',0,900,1089],['papas-tocineta','Papas con carne, queso y tocineta'],['fd035','Con Malta y papas'],['fd331','Frente al carrito'],['g-tapa','Recién armada',0,720,960,'g'],['perros-fila','Perros con aguacate y tocineta'],['g-envase','Para llevar',0,720,960,'g']];
 $('#gal').innerHTML=GAL.map(([f,c,w,W,H,dir])=>`<figure class="${w||''} rv"><img src="${A}${dir||'p'}/${f}.webp" alt="${esc(c)}" loading="lazy" decoding="async" width="${W||900}" height="${H||1200}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 
 /* ============ menú ============ */
 $('#tabs').innerHTML=MENU.map((c,i)=>`<a class="tab${i?'':' on'}" href="#c-${c.id}" data-tab="${c.id}">${esc(c.n)}</a>`).join('');
-const PH=new Set(['flash-cheese','duo-flash','llanerito','amarillito','perro-especial','h-sencilla','h-clasica','h-especial','h-2ble','h-chicken','h-bacon','h-mixta','h-burriao','pepito-fercho','medio-pepito','shaw-normal','shaw-mixto','club-especial','papas','salchi-gde']);
+const PH=new Set(['duo-flash','flash-cheese','flash-doble','flash-triple','h-mixta','h-burriao','shaw-mixto','amarillito','club-especial','llanerito','perro-especial','h-sencilla','h-clasica','h-especial','h-2ble','h-chicken','h-bacon','pepito-fercho','medio-pepito','shaw-normal','papas','salchi-gde']);
 $('#cats').innerHTML=MENU.map(c=>`<section class="cat" id="c-${c.id}"><header><h3>${esc(c.n)}</h3><span class="n">${c.items.length} ${c.items.length>1?'opciones':'opción'}</span></header><p class="base">${esc(c.base)}</p><div class="rows">${c.items.map(i=>{const has=PH.has(i.id),pre=i.el&&i.el.l.some(o=>o.p!=null);
   return `<button class="rowi${has?'':' nt'}" data-item="${i.id}">${has?`<img class="th" src="${A}f/${i.id}.webp" alt="" loading="lazy" decoding="async" width="88" height="88">`:''}<span><b>${esc(i.n)}</b><small>${esc(i.d)}</small></span><span class="pr">${pre?'<em>desde</em>':''}<strong>${money(from(i))}</strong><span aria-hidden="true">+</span></span></button>`}).join('')}</div></section>`).join('');
 const tabIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(2);document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.tab===id;t.classList.toggle('on',on);if(on){const r=t.parentElement;r.scrollTo({left:t.offsetLeft-r.clientWidth/2+t.clientWidth/2,behavior:'smooth'})}})}}),{rootMargin:'-45% 0px -50% 0px'});
