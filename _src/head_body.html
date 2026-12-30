@@ -68,9 +68,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-hig
 .hero video,.hero .media img{width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,9,18,.55) 0,rgba(13,9,18,0) 20%,rgba(13,9,18,.1) 42%,rgba(13,9,18,.82) 66%,var(--bg) 97%)}
 .hero .wrap{width:100%;padding-bottom:calc(env(safe-area-inset-bottom) + 92px)}
-.hero h1{font-size:clamp(52px,13vw,128px);max-width:11ch}
+.hero h1{font-size:clamp(44px,12vw,128px);max-width:11ch}
 .hero h1 em{font-style:normal;color:var(--or)}
-.hero .lead{color:#E2D9CF;font-size:18px;max-width:44ch;margin:20px 0 28px}
+.hero .lead{color:#E2D9CF;font-size:17px;max-width:44ch;margin:18px 0 24px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .status{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(13,9,18,.55);border:1px solid rgba(244,237,225,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin-bottom:20px}
 .status i{width:8px;height:8px;border-radius:50%;background:#8D8597}
@@ -88,6 +88,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-hig
   .sound{top:auto;bottom:88px;right:calc(max(24px,calc((100vw - 1200px)/2 + max(20px,5vw))) + 16px)}
 }
 
+.hero{padding-top:calc(env(safe-area-inset-top) + 92px)}.hrow{display:flex;align-items:center;gap:16px;margin-bottom:18px}.hrow .status{margin:0}
+.seal{display:block;flex:none;width:84px;height:84px;border-radius:18px;transform:rotate(-6deg);box-shadow:0 18px 40px -14px rgba(0,0,0,.9),0 0 0 3px rgba(244,237,225,.9)}
+@media (min-width:960px){.hrow{display:block}.hrow .status{margin-bottom:20px}.seal{position:absolute;transform:rotate(-6deg);z-index:3;width:150px;height:150px;border-radius:30px;margin:0;top:92px;right:calc(max(24px,calc((100vw - 1200px)/2 + max(20px,5vw))) + min(30vw,390px) - 92px)}}
 /* cinta del carrito */
 .ribbon{position:relative;background:var(--pu);overflow:hidden;border-block:1px solid rgba(199,244,58,.18)}
 .ribbon::before,.ribbon::after{content:"";display:block;height:14px;background:var(--chk);opacity:.9}
@@ -263,7 +266,8 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--or)}
 <section class="hero" id="inicio">
   <div class="media"><video id="heroVid" muted loop playsinline preload="metadata" poster="{{P}}v/hero.jpg" aria-label="Hamburguesa de Fercho Doggs: le ponen la tapa y la aprietan en la plancha"><source src="{{P}}v/hero.mp4" type="video/mp4"></video></div>
   <div class="wrap">
-    <span class="status" id="status"><i></i><span>Calculando horario…</span></span>
+    <div class="hrow"><img class="seal" src="{{P}}m/sello.webp" alt="Sello oficial de Fercho Doggs con la mascota" width="512" height="512">
+    <span class="status" id="status"><i></i><span>Calculando horario…</span></span></div>
     <h1>Street food de La Victoria, <em>hecho al momento.</em></h1>
     <p class="lead">Perros calientes, hamburguesas, pepitos y shawarmas salidos de la plancha en el Parque Libertadores. Arma tu pedido aquí y llega listo a nuestro WhatsApp.</p>
     <div class="cta"><a class="btn o" href="#menu">Ver el menú y pedir</a><a class="btn l" href="#plancha">Ver los videos</a></div>
